@@ -6,9 +6,9 @@
 <title>Jeder Verlauf ist anders · Stats Lab</title>
 <meta name="description" content="Random Slopes in gemischten Modellen: eigenes Niveau und eigene Steigung je Person, zu kleine Standardfehler ohne Random Slope, RCT mit sieben Messzeitpunkten und der Wechselwirkung Gruppe mal Zeit, Berichten, SPSS und R.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/css/base.css?v=202611281147">
+<link rel="stylesheet" href="../../assets/css/base.css?v=202612041348">
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="../gemischte-modelle.css?v=202611281147">
+<link rel="stylesheet" href="../gemischte-modelle.css?v=202612041348">
 </head>
 <body>
 <header class="site-header">
@@ -68,6 +68,14 @@
       <div class="tab-wrap"><table class="anova coef" id="t2"></table></div>
       <dl class="coef-key" id="t2k"></dl>
       <p class="callout" id="cl2"></p>
+      <div class="rowcalc" id="rowcalc">
+        <p class="rc-h">Selbst nachrechnen: eine Zeile, eine Vorhersage</p>
+        <p class="text">Die Tabelle zeigt einige Zeilen aus der Studie oben im langen Format: eine Zeile pro Messung. Klicken Sie eine Zeile an. Unten setzt das Modell ihre Werte in die Gleichung ein, und in der Grafik oben wird die Person hervorgehoben. Wählen Sie, ob nur die festen Effekte rechnen oder auch die Zufallseffekte dieser Person.</p>
+        <div class="seg" role="group" aria-label="Art der Vorhersage" id="pm"><button type="button" data-m="0" aria-pressed="true">nur feste Effekte: typische Person der Gruppe</button><button type="button" data-m="1" aria-pressed="false">mit Zufallseffekten: genau diese Person</button></div>
+        <div class="tab-wrap"><table class="anova pick" id="t2r"></table></div>
+        <div class="formula" id="f2r"></div>
+        <p class="callout" id="cl2r"></p>
+      </div>
     </div>
   </details>
 
@@ -114,11 +122,11 @@ confint(m)</pre>
 </footer>
 <script src="../../assets/vendor/katex/katex.min.js"></script>
 <script src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
-<script src="../../assets/js/tex.js?v=202611281147"></script>
-<script src="../../assets/js/reg.js?v=202611281147"></script>
-<script src="../gm-common.js?v=202611281147"></script>
-<script src="../lmm.js?v=202611281147"></script>
-<script src="random-slopes.js?v=202611281147"></script>
-<script src="../../assets/js/path.js?v=202611281147"></script>
+<script src="../../assets/js/tex.js?v=202612041348"></script>
+<script src="../../assets/js/reg.js?v=202612041348"></script>
+<script src="../gm-common.js?v=202612041348"></script>
+<script src="../lmm.js?v=202612041348"></script>
+<script src="random-slopes.js?v=202612041348"></script>
+<script src="../../assets/js/path.js?v=202612041348"></script>
 </body>
 </html>
