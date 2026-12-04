@@ -260,3 +260,11 @@ table.vgl tr.hl td { background: var(--highlight); }
 table.vgl td:nth-child(6) { white-space: nowrap; }
 .seg.wide.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 640px) { .seg.wide.four { grid-template-columns: minmax(0, 1fr); } }
+/* Random Slopes: Zeilenrechner */
+.rowcalc { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px; }
+.rc-h { margin: 0; font-size: 17px; font-weight: 600; }
+table.pick tbody tr { cursor: pointer; }
+table.pick tbody tr:hover td { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+table.pick tbody tr.sel td { background: var(--highlight); font-weight: 600; }
+table.pick tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+table.pick tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
