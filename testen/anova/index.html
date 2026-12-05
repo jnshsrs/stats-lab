@@ -6,9 +6,9 @@
 <title>Mehr als zwei Gruppen: einfaktorielle ANOVA · Stats Lab</title>
 <meta name="description" content="Einfaktorielle Varianzanalyse an einem Versorgungsbeispiel: Belastung pflegender Angehöriger in drei Versorgungsformen. Alpha-Inflation durch Paarvergleiche, Streuungszerlegung, F-Verteilung, Bonferroni-Post-hoc, Voraussetzungen, SPSS und R.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/css/base.css?v=202611281147">
+<link rel="stylesheet" href="../../assets/css/base.css?v=202612051530">
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="anova.css?v=202611281147">
+<link rel="stylesheet" href="anova.css?v=202612051530">
 </head>
 <body>
 <header class="site-header">
@@ -31,24 +31,45 @@
     <a class="back" href="../../">← Alle Visualisierungen</a>
     <h1>Mehr als zwei Gruppen: einfaktorielle ANOVA</h1>
     <p class="byline">Dr. Jens Hüsers · Forschungsmethodik</p>
-    <p class="lede">Pflegende Angehörige tragen eine hohe Last. Eine Versorgungsstudie vergleicht drei Gruppen: Angehörige ohne Unterstützung, mit Pflegeberatung und mit Pflegeberatung plus Angehörigengruppe. Gemessen wird die Belastung mit dem Zarit Burden Interview (0 bis 88 Punkte, höher heißt belasteter). Die Daten sind simuliert. Diese Station zeigt, warum man drei Gruppen nicht mit drei t-Tests vergleicht, wie die Varianzanalyse die Streuung zerlegt und wie man danach herausfindet, welche Gruppen sich unterscheiden.</p>
+    <p class="lede">Pflegende Angehörige tragen eine hohe Last. Eine Versorgungsstudie vergleicht drei Gruppen: Angehörige ohne Unterstützung, mit Pflegeberatung und mit Pflegeberatung plus Angehörigengruppe. Gemessen wird die Belastung mit dem Zarit Burden Interview (0 bis 88 Punkte, höher heißt belasteter). Die Daten sind simuliert. Die Station beginnt beim t-Test, den Sie kennen, und zeigt, dass die Varianzanalyse dieselbe Idee verfolgt: Signal geteilt durch Rauschen, nur für mehr als zwei Gruppen.</p>
   </section>
 
   <details class="acc" id="acc-1" open>
-    <summary><span class="acc-no">1</span><span class="acc-title">Warum nicht drei t-Tests?<span class="acc-teaser">Jeder zusätzliche Test ist eine zusätzliche Chance auf einen Fehlalarm.</span></span></summary>
+    <summary><span class="acc-no">1</span><span class="acc-title">Vom t-Test zu drei Gruppen<span class="acc-teaser">Der t-Test teilt Signal durch Rauschen. Was ist das Signal bei drei Gruppen?</span></span></summary>
     <div class="acc-body">
-      <p class="text">Drei Gruppen erlauben drei Paarvergleiche. Jeder einzelne t-Test hat α = 5 %, zusammen ist die Chance auf mindestens einen falsch-positiven Befund aber größer. Die Varianzanalyse (ANOVA, analysis of variance) prüft stattdessen mit einem einzigen Test, ob sich irgendwelche Gruppenmittel unterscheiden. Simulieren Sie Studien, in denen es in Wahrheit keinen Unterschied gibt.</p>
-      <div class="actions"><button type="button" class="btn" id="sim">1.000 Studien ohne Unterschied simulieren</button><span class="count" id="sim-n"></span></div>
-      <div class="meter" id="mt"></div>
-      <div class="tab-wrap"><table class="cells" id="tk"></table></div>
+      <p class="text">Der t-Test ist ein Verhältnis: das <b>Signal</b>, die Differenz der beiden Mittelwerte, geteilt durch das <b>Rauschen</b>, den Standardfehler dieser Differenz. Ein großer t-Wert heißt, dass das Signal deutlich über dem Rauschen liegt. Verändern Sie Abstand und Streuung und beobachten Sie das Verhältnis.</p>
+      <div class="panel-grid">
+        <div class="ctrl"><div class="ctrl-head"><label for="d1">Abstand der Mittelwerte</label><output id="d1-v"></output></div><input id="d1" type="range" min="0" max="16" step="1" value="10"></div>
+        <div class="ctrl"><div class="ctrl-head"><label for="s1">Streuung innerhalb der Gruppen (SD)</label><output id="s1-v"></output></div><input id="s1" type="range" min="4" max="20" step="1" value="12"></div>
+      </div>
+      <div class="actions"><div class="seg" role="group" aria-label="Zahl der Gruppen" id="k1"><button type="button" data-k="2" aria-pressed="true">zwei Gruppen</button><button type="button" data-k="3" aria-pressed="false">dritte Gruppe dazunehmen</button></div></div>
+      <svg class="chart" id="c1" viewBox="0 0 900 320" role="img" aria-label="Belastung in zwei oder drei Gruppen"></svg>
+      <div class="meter" id="sn1"></div>
+      <div class="formula" id="f1"></div>
       <p class="callout" id="cl1"></p>
     </div>
   </details>
 
   <details class="acc" id="acc-2" open>
-    <summary><span class="acc-no">2</span><span class="acc-title">Die Streuung zerlegen<span class="acc-teaser">Zwischen den Gruppen gegen innerhalb der Gruppen: daraus wird F.</span></span></summary>
+    <summary><span class="acc-no">2</span><span class="acc-title">Warum nicht drei t-Tests?<span class="acc-teaser">Jeder zusätzliche Test ist eine zusätzliche Chance auf einen Fehlalarm.</span></span></summary>
     <div class="acc-body">
-      <p class="text">Jeder Wert weicht vom Gesamtmittel ab. Ein Teil dieser Abweichung erklärt die Gruppe (der Abstand des Gruppenmittels zum Gesamtmittel), der Rest ist Streuung innerhalb der Gruppe. Ist der erklärte Teil groß im Verhältnis zum Rest, unterscheiden sich die Gruppen. Verändern Sie beide Größen.</p>
+      <p class="text">Der naheliegende Ausweg: jede Gruppe gegen jede testen. Jeder einzelne t-Test hat α = 5 %, zusammen ist die Chance auf mindestens einen falsch-positiven Befund aber größer. Gebraucht wird ein einziger Test für alle Gruppen. Simulieren Sie Studien, in denen es in Wahrheit keinen Unterschied gibt.</p>
+      <div class="actions"><button type="button" class="btn" id="sim">1.000 Studien ohne Unterschied simulieren</button><span class="count" id="sim-n"></span></div>
+      <div class="meter" id="mt"></div>
+      <div class="tab-wrap"><table class="cells" id="tk"></table></div>
+      <p class="callout" id="cl2s"></p>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-3" open>
+    <summary><span class="acc-no">3</span><span class="acc-title">Neues Signal, neues Rauschen<span class="acc-teaser">F = Streuung zwischen den Gruppen geteilt durch Streuung innerhalb.</span></span></summary>
+    <div class="acc-body">
+      <p class="text">Bei drei Gruppen gibt es nicht mehr die eine Differenz. Das neue <b>Signal</b> ist, wie stark die Gruppenmittel um das Gesamtmittel streuen: die mittlere Quadratsumme zwischen den Gruppen. Das neue <b>Rauschen</b> ist, wie stark die Einzelwerte um ihr eigenes Gruppenmittel streuen: die mittlere Quadratsumme innerhalb. F ist ihr Verhältnis, dieselbe Logik wie beim t-Test, nur mit Varianzen.</p>
+      <p class="text"><b>Zwei Bilder, dasselbe Signal.</b> Beide Studien haben exakt dieselben Gruppenmittel. Nur die Streuung innerhalb der Gruppen unterscheidet sich.</p>
+      <div class="panel-grid"><div class="ctrl"><div class="ctrl-head"><label for="dab">Abstand der Gruppenmittel (beide Bilder)</label><output id="dab-v"></output></div><input id="dab" type="range" min="0" max="16" step="1" value="10"></div></div>
+      <div class="two-charts"><figure><figcaption>Bild A: enge Streuung (SD 5)</figcaption><svg class="chart" id="cA" viewBox="0 0 440 300" role="img" aria-label="Drei Gruppen mit enger Streuung"></svg><div class="meter" id="mA"></div></figure><figure><figcaption>Bild B: breite Streuung (SD 15)</figcaption><svg class="chart" id="cB" viewBox="0 0 440 300" role="img" aria-label="Drei Gruppen mit breiter Streuung"></svg><div class="meter" id="mB"></div></figure></div>
+      <p class="callout" id="clab"></p>
+      <p class="text"><b>Selbst einstellen.</b> Jetzt mit beiden Reglern. Die Pfeile zeigen den Abstand jedes Gruppenmittels zum Gesamtmittel (Signal), die dünnen Linien die Abweichung jeder Person von ihrem Gruppenmittel (Rauschen).</p>
       <div class="panel-grid">
         <div class="ctrl"><div class="ctrl-head"><label for="eff">Abstand der Gruppenmittel</label><output id="eff-v"></output></div><input id="eff" type="range" min="0" max="16" step="1" value="10"></div>
         <div class="ctrl"><div class="ctrl-head"><label for="sdw">Streuung innerhalb der Gruppen (SD)</label><output id="sdw-v"></output></div><input id="sdw" type="range" min="4" max="20" step="1" value="12"></div>
@@ -62,22 +83,45 @@
     </div>
   </details>
 
-  <details class="acc" id="acc-3" open>
-    <summary><span class="acc-no">3</span><span class="acc-title">Die F-Verteilung<span class="acc-teaser">Wie groß wird F, wenn es keinen Unterschied gibt?</span></span></summary>
+  <details class="acc" id="acc-4" open>
+    <summary><span class="acc-no">4</span><span class="acc-title">Warum F unter H0 um 1 liegt<span class="acc-teaser">Ohne echten Unterschied schätzen Zähler und Nenner dasselbe.</span></span></summary>
     <div class="acc-body">
-      <p class="text">Unter H0 (alle Gruppenmittel gleich) folgt F einer F-Verteilung mit zwei Freiheitsgraden: k − 1 für die Gruppen und N − k für die Streuung innerhalb. Werte um 1 sind dann typisch. Der kritische Wert trennt die oberen 5 % ab; das F aus Abschnitt 2 ist eingezeichnet.</p>
+      <p class="text">Die mittlere Quadratsumme innerhalb schätzt nur das Rauschen σ². Die mittlere Quadratsumme zwischen schätzt σ² <b>plus</b> einen Anteil, der durch echte Unterschiede der Gruppen entsteht. Gibt es keine echten Unterschiede (H0), fällt dieser Anteil weg: Zähler und Nenner schätzen dasselbe σ², und F liegt um 1. Je weiter F über 1 liegt, desto mehr Signal steckt über das Rauschen hinaus in den Daten.</p>
+      <div class="formula" id="f4"></div>
+      <div class="actions"><div class="seg" role="group" aria-label="Wahrheit in der Population" id="h4"><button type="button" data-h="0" aria-pressed="true">kein Unterschied (H0)</button><button type="button" data-h="1" aria-pressed="false">echter Unterschied (Abstand 10)</button></div><button type="button" class="btn" id="sim4">1.000 Studien simulieren</button></div>
+      <svg class="chart" id="c4" viewBox="0 0 900 300" role="img" aria-label="Verteilung der mittleren Quadratsummen über simulierte Studien"></svg>
+      <div class="legend"><span><i style="background:var(--kontrolle)"></i>MQ innerhalb (Rauschen)</span><span><i style="background:var(--therapie)"></i>MQ zwischen (Signal)</span><span><i style="background:transparent;border-top:2px dashed var(--fg);height:0;border-radius:0"></i>σ² = 144</span></div>
+      <p class="callout" id="cl4"></p>
+      <p class="text"><b>Die F-Verteilung.</b> Unter H0 folgt F einer F-Verteilung mit k − 1 Freiheitsgraden für die Gruppen und N − k für die Streuung innerhalb. Der kritische Wert trennt die oberen 5 % ab; eingezeichnet ist das F aus Abschnitt 3 („Selbst einstellen“).</p>
       <svg class="chart" id="c3" viewBox="0 0 900 300" role="img" aria-label="F-Verteilung mit kritischem Wert und beobachtetem F"></svg>
       <div class="legend"><span><i style="background:var(--alpha-fill)"></i>Ablehnungsbereich (α = 5 %)</span><span><i style="background:var(--therapie)"></i>p-Wert: Fläche ab dem beobachteten F</span></div>
       <p class="callout" id="cl3"></p>
+      <p class="note">Genau genommen ist der Erwartungswert von F unter H0 df₂ ÷ (df₂ − 2), hier 57 ÷ 55 = 1,04. „Um 1“ ist die richtige Faustregel.</p>
     </div>
   </details>
 
-  <details class="acc" id="acc-4" open>
-    <summary><span class="acc-no">4</span><span class="acc-title">Welche Gruppen unterscheiden sich?<span class="acc-teaser">Post-hoc-Vergleiche, Voraussetzungen, berichten.</span></span></summary>
+  <details class="acc" id="acc-5" open>
+    <summary><span class="acc-no">5</span><span class="acc-title">Der Kreis schließt sich: zwei Gruppen<span class="acc-teaser">Mit zwei Gruppen ist die ANOVA ein t-Test: F = t².</span></span></summary>
     <div class="acc-body">
-      <p class="text">Ein signifikantes F sagt nur: Mindestens zwei Gruppen unterscheiden sich. Welche, zeigen Paarvergleiche, bei denen α auf die Zahl der Vergleiche verteilt wird. Hier die Bonferroni-Korrektur mit den Daten aus Abschnitt 2: jeder p-Wert mal 3, die Konfidenzintervalle entsprechend breiter.</p>
+      <p class="text">Rechnen Sie dieselben zwei Gruppen aus Abschnitt 1 einmal als t-Test und einmal als ANOVA. Ändern Sie Abstand und Streuung oben in Abschnitt 1: Die beiden Spalten bleiben immer im Gleichklang.</p>
+      <div class="two-charts"><figure><figcaption>t-Test (gepoolte Varianz)</figcaption><div class="tab-wrap"><table class="anova mini" id="t5t"></table></div></figure><figure><figcaption>Einfaktorielle ANOVA</figcaption><div class="tab-wrap"><table class="anova mini" id="t5a"></table></div></figure></div>
+      <div class="formula" id="f5"></div>
+      <div class="two-charts"><figure><figcaption>t-Test: zweiseitig, Fläche in beiden Rändern</figcaption><svg class="chart" id="c5t" viewBox="0 0 440 240" role="img" aria-label="t-Verteilung mit beiden Rändern"></svg></figure><figure><figcaption>F-Test: nur rechts, dieselbe Fläche</figcaption><svg class="chart" id="c5f" viewBox="0 0 440 240" role="img" aria-label="F-Verteilung mit rechtem Rand"></svg></figure></div>
+      <p class="callout" id="cl5"></p>
+      <ol class="check">
+        <li><b>Der t-Test ist ein Spezialfall der ANOVA</b>, die ANOVA verallgemeinert ihn auf k Gruppen. Beide sind wiederum Spezialfälle der linearen Regression mit einer kategorialen Einflussgröße.</li>
+        <li><b>Warum der F-Test nur rechts prüft:</b> Durch das Quadrieren werden t = −2,5 und t = +2,5 zum selben F = 6,25. Die zweiseitige t-Frage wird zur einseitigen F-Frage; beide Ränder der t-Verteilung landen im rechten Rand der F-Verteilung.</li>
+        <li><b>Nur mit gepoolter Varianz.</b> F = t² gilt für den klassischen t-Test, der eine gemeinsame Streuung schätzt. Der Welch-Test, den SPSS und R oft als Standard zeigen, schätzt die Streuungen getrennt; sein Gegenstück ist die Welch-ANOVA.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-6" open>
+    <summary><span class="acc-no">6</span><span class="acc-title">Welche Gruppen unterscheiden sich?<span class="acc-teaser">Post-hoc-Vergleiche, Voraussetzungen, berichten.</span></span></summary>
+    <div class="acc-body">
+      <p class="text">Ein signifikantes F sagt nur: Mindestens zwei Gruppen unterscheiden sich. Welche, zeigen Paarvergleiche, bei denen α auf die Zahl der Vergleiche verteilt wird. Hier die Bonferroni-Korrektur mit den Daten aus Abschnitt 3: jeder p-Wert mal 3, die Konfidenzintervalle entsprechend breiter.</p>
       <div class="tab-wrap"><table class="anova" id="t4"></table></div>
-      <p class="callout" id="cl4"></p>
+      <p class="callout" id="cl4b"></p>
       <ol class="check">
         <li><b>Unabhängigkeit.</b> Jede Person gehört zu genau einer Gruppe und wird einmal gemessen. Wiederholte Messungen derselben Personen brauchen ein Modell für abhängige Daten, siehe <a href="../../gemischte-modelle/warum/">Warum gemischte Modelle?</a></li>
         <li><b>Normalverteilung innerhalb der Gruppen.</b> Bei etwa 20 Personen pro Gruppe ist die ANOVA robust. Bei kleinen Gruppen, ordinalen Skalen oder starken Ausreißern ist der <a href="../rangtests/#acc-3">Kruskal-Wallis-Test</a> die Alternative.</li>
@@ -106,10 +150,10 @@
 </footer>
 <script src="../../assets/vendor/katex/katex.min.js"></script>
 <script src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
-<script src="../../assets/js/tex.js?v=202611281147"></script>
-<script src="../../assets/js/reg.js?v=202611281147"></script>
-<script src="../../gemischte-modelle/gm-common.js?v=202611281147"></script>
-<script src="anova.js?v=202611281147"></script>
-<script src="../../assets/js/path.js?v=202611281147"></script>
+<script src="../../assets/js/tex.js?v=202612051530"></script>
+<script src="../../assets/js/reg.js?v=202612051530"></script>
+<script src="../../gemischte-modelle/gm-common.js?v=202612051530"></script>
+<script src="anova.js?v=202612051530"></script>
+<script src="../../assets/js/path.js?v=202612051530"></script>
 </body>
 </html>

@@ -265,3 +265,4 @@ table.vgl td:nth-child(6) { white-space: nowrap; }
 .chart .rk { font-size: 10.5px; }
 .chart .tie { fill: var(--highlight); }
 table.anova td.l { text-align: left; font-family: var(--font-sans); }
+table.anova.mini { min-width: 0; font-size: 13.5px; } table.anova.mini th, table.anova.mini td { padding: 7px 6px; }
