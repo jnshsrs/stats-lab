@@ -6,9 +6,9 @@
 <title>Rangtests: wenn Mittelwerte nicht passen · Stats Lab</title>
 <meta name="description" content="Mann-Whitney-U, Wilcoxon und Kruskal-Wallis an Beispielen aus der Versorgungsforschung: Zufriedenheit im Wochenbett, Schluckfähigkeit nach logopädischer Therapie, Ergotherapie in drei Settings. Ränge, Bindungen, Effektstärken, SPSS und R.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/css/base.css?v=202611281147">
+<link rel="stylesheet" href="../../assets/css/base.css?v=202612061504">
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="rangtests.css?v=202611281147">
+<link rel="stylesheet" href="rangtests.css?v=202612061504">
 </head>
 <body>
 <header class="site-header">
@@ -66,7 +66,7 @@
   <details class="acc" id="acc-3" open>
     <summary><span class="acc-no">3</span><span class="acc-title">Mehr als zwei Gruppen: Kruskal-Wallis-Test<span class="acc-teaser">Zufriedenheit mit Ergotherapie in Praxis, Hausbesuch und Teletherapie.</span></span></summary>
     <div class="acc-body">
-      <p class="text">Ergotherapeutische Versorgung findet in der Praxis, als Hausbesuch oder per Video statt. Je 15 Patientinnen geben ihre Zufriedenheit von 1 bis 5 an (simuliert). Der Kruskal-Wallis-Test ist das Gegenstück zur <a href="../anova/">einfaktoriellen ANOVA</a>: Er prüft, ob sich die mittleren Ränge der Gruppen unterscheiden.</p>
+      <p class="text">Ergotherapeutische Versorgung findet in der Praxis, als Hausbesuch oder per Video statt. Je 15 Patientinnen geben ihre Zufriedenheit von 1 bis 5 an (simuliert). Der Kruskal-Wallis-Test ist das Gegenstück zur <a href="../../varianzanalyse/signal-rauschen/">einfaktoriellen ANOVA</a>: Er prüft, ob sich die mittleren Ränge der Gruppen unterscheiden.</p>
       <div class="actions"><div class="seg" role="group" aria-label="Unterschied in der Population" id="e3"><button type="button" data-e="0" aria-pressed="false">kein Unterschied</button><button type="button" data-e="0.5" aria-pressed="false">kleiner Unterschied</button><button type="button" data-e="1" aria-pressed="true">deutlicher Unterschied</button></div><button type="button" class="btn" id="d3">Neue Stichprobe</button></div>
       <svg class="chart" id="c3" viewBox="0 0 900 360" role="img" aria-label="Antworten der drei Settings"></svg>
       <div class="formula" id="f3"></div>
@@ -84,7 +84,7 @@
         <tbody>
           <tr><td>zwei unabhängige Gruppen</td><td><a href="../t-test-varianten/#acc-2">ungepaarter t-Test</a></td><td>Mann-Whitney-U-Test</td><td>r = z ÷ √N</td></tr>
           <tr><td>zwei Messungen derselben Personen</td><td><a href="../t-test-varianten/#acc-1">gepaarter t-Test</a></td><td>Wilcoxon-Vorzeichen-Rang-Test</td><td>r = z ÷ √n</td></tr>
-          <tr><td>mehr als zwei unabhängige Gruppen</td><td><a href="../anova/">einfaktorielle ANOVA</a></td><td>Kruskal-Wallis-Test</td><td>η²<sub>H</sub> = (H − k + 1) ÷ (N − k)</td></tr>
+          <tr><td>mehr als zwei unabhängige Gruppen</td><td><a href="../../varianzanalyse/signal-rauschen/">einfaktorielle ANOVA</a></td><td>Kruskal-Wallis-Test</td><td>η²<sub>H</sub> = (H − k + 1) ÷ (N − k)</td></tr>
           <tr><td>kategorial, nicht geordnet</td><td colspan="2"><a href="../chi-quadrat/">Chi-Quadrat-Test</a></td><td>RD, RR, OR, Cramérs V</td></tr>
         </tbody>
       </table></div>
@@ -116,10 +116,10 @@
 </footer>
 <script src="../../assets/vendor/katex/katex.min.js"></script>
 <script src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
-<script src="../../assets/js/tex.js?v=202611281147"></script>
-<script src="../../assets/js/reg.js?v=202611281147"></script>
-<script src="../../gemischte-modelle/gm-common.js?v=202611281147"></script>
-<script src="rangtests.js?v=202611281147"></script>
-<script src="../../assets/js/path.js?v=202611281147"></script>
+<script src="../../assets/js/tex.js?v=202612061504"></script>
+<script src="../../assets/js/reg.js?v=202612061504"></script>
+<script src="../../gemischte-modelle/gm-common.js?v=202612061504"></script>
+<script src="rangtests.js?v=202612061504"></script>
+<script src="../../assets/js/path.js?v=202612061504"></script>
 </body>
 </html>

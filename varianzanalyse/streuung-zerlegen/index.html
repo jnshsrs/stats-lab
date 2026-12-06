@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streuung sichtbar machen: Quadrate zerlegen · Stats Lab</title>
+<meta name="description" content="Was heißt Streuung um einen Mittelwert? Zwölf Werte in drei Gruppen, jede Abweichung als Quadrat: QS gesamt = QS zwischen + QS innerhalb, eine Person zerlegt, Regler für Abstand und Streuung.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/base.css?v=202612061504">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../varianzanalyse.css?v=202612061504">
+</head>
+<body>
+<header class="site-header">
+  <div class="column">
+    <a class="brand" href="../../">
+      <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 19 C5 19 6 4 9 4 S13 19 17 19" fill="none" class="bm-a" stroke-width="2.2" stroke-linecap="round"/><path d="M5 19 C9 19 10 7 13 7 S17 19 21 19" fill="none" class="bm-b" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Stats Lab
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="../../">Visualisierungen</a>
+      <a href="../../lernreisen/">Lernreisen</a>
+      <a href="../../glossar/">Glossar</a>
+      <a href="https://github.com/jnshsrs/stats-lab">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="column">
+  <section class="intro">
+    <a class="back" href="../../">← Alle Visualisierungen</a>
+    <h1>Streuung sichtbar machen: Quadrate zerlegen</h1>
+    <p class="byline">Dr. Jens Hüsers · Forschungsmethodik</p>
+    <p class="lede">Die Varianzanalyse vergleicht Gruppen, indem sie Streuung zerlegt. Bevor eine Formel kommt, lohnt ein Blick darauf, was „Streuung um einen Mittelwert“ überhaupt heißt. Hier sind es zwölf pflegende Angehörige in drei Versorgungsformen, je vier pro Gruppe, mit ihrer Belastung im Zarit Burden Interview (simuliert, mit runden Zahlen zum Nachrechnen). Jede Abweichung wird als Quadrat gezeichnet: Eine Quadratsumme ist dann wörtlich die Summe von Flächen.</p>
+  </section>
+
+  <details class="acc" id="acc-1" open>
+    <summary><span class="acc-no">1</span><span class="acc-title">Drei Arten zu streuen<span class="acc-teaser">Um das Gesamtmittel, um das eigene Gruppenmittel, und die Gruppenmittel selbst.</span></span></summary>
+    <div class="acc-body">
+      <p class="text">Zwei Mittelwerte spielen eine Rolle. Das <b>Gruppenmittel</b> ist der Durchschnitt einer Gruppe, hier 44, 36 und 28 Punkte. Das <b>Gesamtmittel</b> ist der Durchschnitt aller zwölf Personen, hier 36 Punkte. „Streuen um einen Mittelwert“ heißt: Wie weit liegen die Werte von diesem Mittelwert weg? Jede Abweichung wird quadriert, also als Quadrat mit dieser Seitenlänge gezeichnet. Wählen Sie, welche Abweichungen Sie sehen wollen.</p>
+      <div class="seg wide three3" role="group" aria-label="Welche Abweichungen" id="v1"><button type="button" data-v="0" aria-pressed="true"><b>1</b>jeder Wert um das Gesamtmittel</button><button type="button" data-v="1" aria-pressed="false"><b>2</b>Gruppenmittel um das Gesamtmittel</button><button type="button" data-v="2" aria-pressed="false"><b>3</b>jeder Wert um sein Gruppenmittel</button></div>
+      <svg class="chart" id="c1" viewBox="0 0 900 440" role="img" aria-label="Zwölf Werte mit Abweichungsquadraten"></svg>
+      <div class="legend" id="leg1"></div>
+      <div class="meter" id="m1"></div>
+      <p class="callout" id="cl1"></p>
+      <p class="text"><b>Der Rechenweg.</b> Dieselben Flächen als Zahlen. Klicken Sie eine Zeile an, um die Person in der Grafik und in Abschnitt 2 hervorzuheben.</p>
+      <div class="tab-wrap"><table class="anova qs" id="t1"></table></div>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-2" open>
+    <summary><span class="acc-no">2</span><span class="acc-title">Eine Person, zwei Teile<span class="acc-teaser">Warum sich die Flächen erst über alle Personen addieren.</span></span></summary>
+    <div class="acc-body">
+      <p class="text">Die Abweichung einer Person vom Gesamtmittel setzt sich aus zwei Strecken zusammen: vom Gesamtmittel zu ihrem Gruppenmittel (das erklärt die Gruppe) und vom Gruppenmittel zu ihrem Wert (das bleibt innerhalb der Gruppe). Wählen Sie eine Person in der Tabelle oben oder hier.</p>
+      <div class="panel-grid"><div class="ctrl"><div class="ctrl-head"><label for="p2">Person</label></div><select class="sel" id="p2"></select></div></div>
+      <svg class="chart" id="c2" viewBox="0 0 900 380" role="img" aria-label="Zerlegung der Abweichung einer Person"></svg>
+      <div class="formula" id="f2"></div>
+      <p class="callout" id="cl2"></p>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-3" open>
+    <summary><span class="acc-no">3</span><span class="acc-title">Selbst verändern<span class="acc-teaser">Größere Gruppenunterschiede, mehr Streuung innerhalb: Was passiert mit den Flächen?</span></span></summary>
+    <div class="acc-body">
+      <p class="text">Rücken Sie die Gruppen auseinander oder lassen Sie die Werte innerhalb der Gruppen stärker streuen. Die Flächenbalken zeigen, wie sich die Gesamtfläche auf „zwischen“ und „innerhalb“ verteilt.</p>
+      <div class="panel-grid">
+        <div class="ctrl"><div class="ctrl-head"><label for="e3">Abstand der Gruppen</label><output id="e3-v"></output></div><input id="e3" type="range" min="0" max="2" step="0.1" value="1"></div>
+        <div class="ctrl"><div class="ctrl-head"><label for="w3">Streuung innerhalb der Gruppen</label><output id="w3-v"></output></div><input id="w3" type="range" min="0" max="2" step="0.1" value="1"></div>
+      </div>
+      <div class="seg" role="group" aria-label="Welche Quadrate" id="v3" style="max-width:560px"><button type="button" data-v="1" aria-pressed="true">zwischen den Gruppen</button><button type="button" data-v="2" aria-pressed="false">innerhalb der Gruppen</button></div>
+      <svg class="chart" id="c3" viewBox="0 0 900 440" role="img" aria-label="Werte mit Quadraten bei veränderten Reglern"></svg>
+      <div class="meter" id="m3"></div>
+      <p class="callout" id="cl3"></p>
+      <p class="text">Damit ist das Material für den F-Test beisammen. Die Fläche „zwischen“ ist das Signal, die Fläche „innerhalb“ das Rauschen. Wie daraus durch Teilen durch die Freiheitsgrade F wird, zeigt die nächste Station <a href="../signal-rauschen/">Signal und Rauschen</a>.</p>
+    </div>
+  </details>
+
+  <section class="block refs" aria-labelledby="refs-h">
+    <h2 id="refs-h">Quellen</h2>
+    <ul><li>Field, A. (2018). Discovering Statistics Using IBM SPSS Statistics (5. Aufl.), Kapitel zur einfaktoriellen ANOVA. Sage.</li>
+    <li>Bortz, J., &amp; Schuster, C. (2010). Statistik für Human- und Sozialwissenschaftler (7. Aufl.), Kapitel 12. Springer.</li>
+</ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="column">
+    <span>© 2026 Dr. Jens Hüsers · Lehrmaterial für Forschungsmethodik und Statistik</span>
+    <span class="footer-links"><a href="https://github.com/jnshsrs/stats-lab">Quellcode auf GitHub</a><span>Ohne Cookies und Tracking</span></span>
+  </div>
+</footer>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="../../assets/js/tex.js?v=202612061504"></script>
+<script src="../../assets/js/reg.js?v=202612061504"></script>
+<script src="../../gemischte-modelle/gm-common.js?v=202612061504"></script>
+<script src="../va-common.js?v=202612061504"></script>
+<script src="streuung-zerlegen.js?v=202612061504"></script>
+<script src="../../assets/js/path.js?v=202612061504"></script>
+</body>
+</html>

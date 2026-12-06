@@ -2,8 +2,8 @@
    Einzige Stelle für Reihenfolge und Blöcke. Die Startseite und die Vor/Zurück-Leiste jeder Seite lesen von hier. */
 (() => {
 "use strict";
-const BLOCKS = ["Grundlagen", "Studiendesign", "Schätzen", "Testen", "Hintergrund", "Zusammenhänge und Regression", "Logistische Regression", "Gemischte Modelle", "Auswertung planen und berichten"];
-const BLOCK_SLUGS = ["grundlagen", "studiendesign", "schaetzen", "testen", "hintergrund", "regression", "logistische-regression", "gemischte-modelle", "auswertung"];
+const BLOCKS = ["Grundlagen", "Studiendesign", "Schätzen", "Testen", "Hintergrund", "Zusammenhänge und Regression", "Varianzanalyse", "Logistische Regression", "Gemischte Modelle", "Auswertung planen und berichten"];
+const BLOCK_SLUGS = ["grundlagen", "studiendesign", "schaetzen", "testen", "hintergrund", "regression", "varianzanalyse", "logistische-regression", "gemischte-modelle", "auswertung"];
 const PATH = [
   ["skalenniveaus", "Skalenniveaus", 0],
   ["lage-streuung", "Lage und Streuung", 0],
@@ -26,7 +26,6 @@ const PATH = [
   ["entscheidung", "Entscheidungstheorie", 3],
   ["fallzahl", "Fallzahl und Power", 3],
   ["multiples-testen", "Multiples Testen", 3],
-  ["anova", "Mehr als zwei Gruppen: einfaktorielle ANOVA", 3],
   ["rangtests", "Rangtests: Mann-Whitney, Wilcoxon, Kruskal-Wallis", 3],
   ["chi-quadrat", "Chi-Quadrat-Test", 3],
   ["regression-mitte", "Regression zur Mitte", 4],
@@ -41,15 +40,19 @@ const PATH = [
   ["multiple-regression", "Mehrere Einflüsse zugleich: multiple Regression", 5],
   ["drittvariablen", "Drittvariablen: Confounder, Mediator, Collider", 5],
   ["wechselwirkungen", "Wechselwirkungen: wenn der Effekt von einer dritten Größe abhängt", 5],
-  ["s-kurve", "Von der Geraden zur S-Kurve", 6],
-  ["cam-morphologie", "Cam-Morphologie und Knorpeldefekt", 6],
-  ["warum", "Warum gemischte Modelle? Feste und zufällige Effekte", 7],
-  ["abhaengige-daten", "Abhängige Daten: Wie viel ist die Ähnlichkeit wert?", 7],
-  ["partial-pooling", "Partial Pooling: zwischen allen gleich und jeder für sich", 7],
-  ["random-slopes", "Jeder Verlauf ist anders: Random Slopes", 7],
-  ["hueftarthroskopie", "Reha nach Hüftarthroskopie: echte Daten mit Messwiederholung", 7],
-  ["verfahrenswahl", "Welches Verfahren passt? Der Entscheidungsweg", 8],
-  ["ergebnisse-berichten", "Ergebnisse berichten: Ergebnissatz, Output, Checkliste", 8]
+  ["streuung-zerlegen", "Streuung sichtbar machen: Quadrate zerlegen", 6],
+  ["signal-rauschen", "Signal und Rauschen: der F-Test", 6],
+  ["anova-regression", "ANOVA als Regression", 6],
+  ["gruppen-vergleichen", "Welche Gruppen unterscheiden sich?", 6],
+  ["s-kurve", "Von der Geraden zur S-Kurve", 7],
+  ["cam-morphologie", "Cam-Morphologie und Knorpeldefekt", 7],
+  ["warum", "Warum gemischte Modelle? Feste und zufällige Effekte", 8],
+  ["abhaengige-daten", "Abhängige Daten: Wie viel ist die Ähnlichkeit wert?", 8],
+  ["partial-pooling", "Partial Pooling: zwischen allen gleich und jeder für sich", 8],
+  ["random-slopes", "Jeder Verlauf ist anders: Random Slopes", 8],
+  ["hueftarthroskopie", "Reha nach Hüftarthroskopie: echte Daten mit Messwiederholung", 8],
+  ["verfahrenswahl", "Welches Verfahren passt? Der Entscheidungsweg", 9],
+  ["ergebnisse-berichten", "Ergebnisse berichten: Ergebnissatz, Output, Checkliste", 9]
 ];
 window.STATS_LAB_PATH = { BLOCKS, BLOCK_SLUGS, PATH };
 const url = p => `../../${BLOCK_SLUGS[p[2]]}/${p[0]}/`;
