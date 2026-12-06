@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANOVA als Regression · Stats Lab</title>
+<meta name="description" content="Einfaktorielle ANOVA als lineare Regression mit Dummy-Variablen; R² = η², F = t² bei zwei Gruppen.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/base.css?v=202612061504">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../varianzanalyse.css?v=202612061504">
+</head>
+<body>
+<header class="site-header">
+  <div class="column">
+    <a class="brand" href="../../">
+      <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 19 C5 19 6 4 9 4 S13 19 17 19" fill="none" class="bm-a" stroke-width="2.2" stroke-linecap="round"/><path d="M5 19 C9 19 10 7 13 7 S17 19 21 19" fill="none" class="bm-b" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Stats Lab
+    </a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="../../">Visualisierungen</a>
+      <a href="../../lernreisen/">Lernreisen</a>
+      <a href="../../glossar/">Glossar</a>
+      <a href="https://github.com/jnshsrs/stats-lab">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="column">
+  <section class="intro">
+    <a class="back" href="../../">← Alle Visualisierungen</a>
+    <h1>ANOVA als Regression</h1>
+    <p class="byline">Dr. Jens Hüsers · Forschungsmethodik</p>
+    <p class="lede">Die einfaktorielle ANOVA ist kein eigenes Verfahren, sondern eine lineare Regression mit einer kategorialen Einflussgröße. Diese Station zeigt, wie Gruppen zu Dummy-Variablen werden, warum die Koeffizienten Mittelwertdifferenzen sind und warum der t-Test der Sonderfall mit zwei Gruppen ist. Wer die Regression aus FM2 kennt, kennt damit schon die ANOVA.</p>
+  </section>
+
+  <details class="acc" id="acc-1" open>
+    <summary><span class="acc-no">1</span><span class="acc-title">Gruppen als Dummy-Variablen<span class="acc-teaser">Die Koeffizienten sind Mittelwertdifferenzen, R² ist η², F bleibt F.</span></span></summary>
+    <div class="acc-body">
+      <p class="text">Eine Regression braucht Zahlen als Einflussgrößen. Drei Gruppen werden deshalb in zwei <b>Dummy-Variablen</b> übersetzt: 1, wenn eine Person zu dieser Gruppe gehört, sonst 0. Die dritte Gruppe bekommt keine eigene Variable, sie ist die <b>Referenz</b>. Wählen Sie, welche Gruppe Referenz ist, und sehen Sie, wie sich die Koeffizienten ändern und was gleich bleibt.</p>
+      <div class="seg wide three3" role="group" aria-label="Referenzgruppe" id="ref"><button type="button" data-r="0" aria-pressed="true">Referenz: ohne Unterstützung</button><button type="button" data-r="1" aria-pressed="false">Referenz: Pflegeberatung</button><button type="button" data-r="2" aria-pressed="false">Referenz: Beratung + Gruppe</button></div>
+      <div class="panel-grid">
+        <div class="ctrl"><div class="ctrl-head"><label for="eff">Abstand der Gruppenmittel</label><output id="eff-v"></output></div><input id="eff" type="range" min="0" max="16" step="1" value="10"></div>
+        <div class="ctrl"><div class="ctrl-head"><label for="sdw">Streuung innerhalb der Gruppen (SD)</label><output id="sdw-v"></output></div><input id="sdw" type="range" min="4" max="20" step="1" value="12"></div>
+      </div>
+      <div class="tab-wrap"><table class="anova" id="tdum"></table></div>
+      <svg class="chart" id="c1" viewBox="0 0 900 340" role="img" aria-label="Gruppenmittel und Regressionskoeffizienten"></svg>
+      <div class="formula" id="f1"></div>
+      <div class="two-charts"><figure><figcaption>Regression: Koeffizienten</figcaption><div class="tab-wrap"><table class="anova mini" id="treg"></table></div></figure><figure><figcaption>Regression: Modell und ANOVA</figcaption><div class="tab-wrap"><table class="anova mini" id="tmod"></table></div></figure></div>
+      <p class="callout" id="cl1"></p>
+      <ol class="check">
+        <li><b>Konstante b₀</b> ist das Mittel der Referenzgruppe.</li>
+        <li><b>Jeder weitere Koeffizient</b> ist die Differenz eines Gruppenmittels zur Referenz. Sein t-Test ist ein unkorrigierter Paarvergleich mit der Referenz.</li>
+        <li><b>R² der Regression ist η² der ANOVA</b>, und der F-Test des Gesamtmodells ist der F-Test der ANOVA. Die Zerlegung kennen Sie als SQM und SQR aus <a href="../../regression/bestimmtheitsmass/#acc-3">R² und Streuungszerlegung</a>: dieselben Flächen wie QS zwischen und QS innerhalb.</li>
+        <li><b>Warum das nützt:</b> Wer zusätzlich für Alter oder Pflegegrad adjustieren will, nimmt einfach weitere Variablen ins Modell auf (<a href="../../regression/multiple-regression/">multiple Regression</a>, mit metrischer Kovariate auch ANCOVA genannt).</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="acc" id="acc-2" open>
+    <summary><span class="acc-no">2</span><span class="acc-title">Zwei Gruppen: der t-Test als Spezialfall<span class="acc-teaser">Mit zwei Gruppen ist die ANOVA ein t-Test: F = t².</span></span></summary>
+    <div class="acc-body">
+      <p class="text">Mit nur zwei Gruppen braucht das Modell eine einzige Dummy-Variable. Rechnen Sie dieselben zwei Gruppen einmal als t-Test und einmal als ANOVA und verändern Sie Abstand und Streuung: Die beiden Spalten bleiben immer im Gleichklang.</p>
+      <div class="panel-grid">
+        <div class="ctrl"><div class="ctrl-head"><label for="d1">Abstand der Mittelwerte</label><output id="d1-v"></output></div><input id="d1" type="range" min="0" max="16" step="1" value="10"></div>
+        <div class="ctrl"><div class="ctrl-head"><label for="s1">Streuung innerhalb der Gruppen (SD)</label><output id="s1-v"></output></div><input id="s1" type="range" min="4" max="20" step="1" value="12"></div>
+      </div>
+      <div class="two-charts"><figure><figcaption>t-Test (gepoolte Varianz)</figcaption><div class="tab-wrap"><table class="anova mini" id="t5t"></table></div></figure><figure><figcaption>Einfaktorielle ANOVA</figcaption><div class="tab-wrap"><table class="anova mini" id="t5a"></table></div></figure></div>
+      <div class="formula" id="f5"></div>
+      <div class="two-charts"><figure><figcaption>t-Test: zweiseitig, Fläche in beiden Rändern</figcaption><svg class="chart" id="c5t" viewBox="0 0 440 240" role="img" aria-label="t-Verteilung mit beiden Rändern"></svg></figure><figure><figcaption>F-Test: nur rechts, dieselbe Fläche</figcaption><svg class="chart" id="c5f" viewBox="0 0 440 240" role="img" aria-label="F-Verteilung mit rechtem Rand"></svg></figure></div>
+      <p class="callout" id="cl5"></p>
+      <ol class="check">
+        <li><b>Der t-Test ist ein Spezialfall der ANOVA</b>, die ANOVA verallgemeinert ihn auf k Gruppen. Und beide sind Spezialfälle der linearen Regression: Der t-Test ist eine Regression mit einer Dummy-Variable, die ANOVA eine mit k − 1 Dummy-Variablen.</li>
+        <li><b>Warum der F-Test nur rechts prüft:</b> Durch das Quadrieren werden t = −2,5 und t = +2,5 zum selben F = 6,25. Die zweiseitige t-Frage wird zur einseitigen F-Frage; beide Ränder der t-Verteilung landen im rechten Rand der F-Verteilung.</li>
+        <li><b>Nur mit gepoolter Varianz.</b> F = t² gilt für den klassischen t-Test, der eine gemeinsame Streuung schätzt. Der Welch-Test, den SPSS und R oft als Standard zeigen, schätzt die Streuungen getrennt; sein Gegenstück ist die Welch-ANOVA.</li>
+      </ol>
+    </div>
+  </details>
+
+  <section class="block refs" aria-labelledby="refs-h">
+    <h2 id="refs-h">Quellen</h2>
+    <ul><li>Zarit, S. H., Reever, K. E., &amp; Bach-Peterson, J. (1980). Relatives of the impaired elderly: correlates of feelings of burden. The Gerontologist, 20(6), 649–655. <a href="https://doi.org/10.1093/geront/20.6.649">doi:10.1093/geront/20.6.649</a></li>
+<li>Field, A. (2018). Discovering Statistics Using IBM SPSS Statistics (5. Aufl.), Kapitel zur einfaktoriellen ANOVA. Sage.</li>
+    <li>Bortz, J., &amp; Schuster, C. (2010). Statistik für Human- und Sozialwissenschaftler (7. Aufl.), Kapitel 12. Springer.</li>
+</ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="column">
+    <span>© 2026 Dr. Jens Hüsers · Lehrmaterial für Forschungsmethodik und Statistik</span>
+    <span class="footer-links"><a href="https://github.com/jnshsrs/stats-lab">Quellcode auf GitHub</a><span>Ohne Cookies und Tracking</span></span>
+  </div>
+</footer>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="../../assets/js/tex.js?v=202612061504"></script>
+<script src="../../assets/js/reg.js?v=202612061504"></script>
+<script src="../../gemischte-modelle/gm-common.js?v=202612061504"></script>
+<script src="../va-common.js?v=202612061504"></script>
+<script src="anova-regression.js?v=202612061504"></script>
+<script src="../../assets/js/path.js?v=202612061504"></script>
+</body>
+</html>

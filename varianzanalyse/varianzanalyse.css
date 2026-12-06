@@ -1,4 +1,4 @@
-/* Einfaktorielle ANOVA · Seitenlayout (Basis: Gemischte Modelle) */
+/* Varianzanalyse · Seitenlayout (Basis: Gemischte Modelle) */
 .intro { padding-block: 40px 28px; display: flex; flex-direction: column; gap: 12px; }
 .back { font-size: 15px; color: var(--muted); text-decoration: none; }
 .back:hover { color: var(--fg); }
@@ -266,3 +266,11 @@ table.vgl td:nth-child(6) { white-space: nowrap; }
 .chart .tie { fill: var(--highlight); }
 table.anova td.l { text-align: left; font-family: var(--font-sans); }
 table.anova.mini { min-width: 0; font-size: 13.5px; } table.anova.mini th, table.anova.mini td { padding: 7px 6px; }
+/* Station Streuung zerlegen */
+table.qs td.hl, table.qs th.hl { background: var(--highlight); }
+table.qs tbody tr { cursor: pointer; }
+table.qs tbody tr.sel td { font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); }
+table.qs td.sq { color: var(--muted); }
+.sq-sum { font: 600 15px var(--font-mono); }
+.seg.wide.three3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .seg.wide.three3 { grid-template-columns: minmax(0, 1fr); } }
