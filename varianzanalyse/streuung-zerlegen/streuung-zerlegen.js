@@ -26,12 +26,14 @@ let sel = 0;
 
 /* Zeichnung: Punkte, Mittelwertlinien, Quadrate mit gleichem Maßstab in x und y */
 function plot(el, P, v, y0, y1) {
-  const W = 900, H = 440, L = 54, R = 20, T = 16, B = 56, pxu = (H - T - B) / (y1 - y0), sy = y => T + (y1 - y) * pxu;
-  const step = 58, gap = 46, x0 = L + 40, sx = p => x0 + (p.j * 4 + p.i) * step + p.j * gap;
+  const W = 900, H = 470, L = 54, R = 20, T = 46, B = 56, pxu = (H - T - B) / (y1 - y0), sy = y => T + (y1 - y) * pxu;
+  const step = 58, gap = 36, x0 = L + 30, sx = p => x0 + (p.j * 4 + p.i) * step + p.j * gap;
   let s = "";
   for (let y = Math.ceil(y0 / 10) * 10; y <= y1; y += 10) s += `<line x1="${L}" x2="${W - R}" y1="${sy(y)}" y2="${sy(y)}" stroke="var(--grid)"/><text x="${L - 8}" y="${sy(y) + 4}" text-anchor="end">${y}</text>`;
   s += `<text x="16" y="${(T + H - B) / 2}" transform="rotate(-90 16 ${(T + H - B) / 2})" text-anchor="middle">Belastung (ZBI)</text>`;
-  const V = VIEW[v];
+  const V = VIEW[v], qv = [P.qt, P.qz, P.qi][v];
+  const TT = ["Summe aller Quadrate: Abstand jedes Werts zum Gesamtmittel", "Summe aller Quadrate: Abstand des Gruppenmittels zum Gesamtmittel, für jede Person", "Summe aller Quadrate: Abstand jedes Werts zum eigenen Gruppenmittel"][v];
+  s += `<rect x="${L}" y="6" width="14" height="14" rx="2" fill="${V.col}" fill-opacity="${Math.min(1, V.op * 2.2)}" stroke="${V.col}"/><text x="${L + 22}" y="18"><tspan class="strong" style="font-size:15px">${V.name} = ${fmt(qv, 0)}</tspan><tspan dx="12" style="fill:var(--muted)">${TT}</tspan></text>`;
   // Quadrate
   P.rows.forEach(r => {
     const d = r[V.key], top = v === 1 ? Math.max(P.gm, P.ms[r.j]) : v === 0 ? Math.max(r.y, P.gm) : Math.max(r.y, P.ms[r.j]), side = Math.abs(d) * pxu;
@@ -50,7 +52,13 @@ function plot(el, P, v, y0, y1) {
   });
   el.innerHTML = s;
 }
-const meter = P => { const mx = P.qt || 1; return [["QS gesamt", P.qt, "var(--muted)"], ["QS zwischen (Signal)", P.qz, "var(--therapie)"], ["QS innerhalb (Rauschen)", P.qi, "var(--kontrolle)"]].map(([l, v, c]) => `<div class="row"><span>${l}</span><div class="bar"><i style="width:${(v / mx * 100).toFixed(1)}%;background:${c}"></i></div><span class="val">${fmt(v, 0)}</span></div>`).join(""); };
+/* Balken: QS gesamt oben, darunter derselbe Balken in zwei Anteile zerlegt; aktive Ansicht hervorgehoben */
+const meter = (P, v) => {
+  const t = P.qt || 1, pz = P.qz / t * 100, pi = P.qi / t * 100, on = k => v === k ? " on" : (v === 0 ? "" : " off");
+  return `<div class="row${on(0)}"><span>QS gesamt</span><div class="bar"><i style="left:0;width:100%;background:var(--muted)"></i></div><span class="val">${fmt(P.qt, 0)}</span></div>` +
+    `<div class="row"><span>zerlegt in</span><div class="bar stack"><i class="${on(1).trim()}" style="left:0;width:${pz.toFixed(1)}%;background:var(--therapie)">${pz > 12 ? fmt(P.qz, 0) : ""}</i><i class="${on(2).trim()}" style="left:${pz.toFixed(1)}%;width:${pi.toFixed(1)}%;background:var(--kontrolle)">${pi > 12 ? fmt(P.qi, 0) : ""}</i></div><span class="val">= ${fmt(P.qz + P.qi, 0)}</span></div>` +
+    `<div class="mleg"><span class="${on(1).trim()}"><i style="background:var(--therapie)"></i>QS zwischen (Signal): ${fmt(P.qz, 0)} = ${fmt(pz, 0)} %</span><span class="${on(2).trim()}"><i style="background:var(--kontrolle)"></i>QS innerhalb (Rauschen): ${fmt(P.qi, 0)} = ${fmt(pi, 0)} %</span></div>`;
+};
 
 /* ---------- 1 Drei Arten zu streuen ---------- */
 let v1 = 0;
@@ -59,7 +67,7 @@ function draw1() {
   plot($("c1"), P1, v1, 15, 55);
   const V = VIEW[v1];
   $("leg1").innerHTML = `<span><i style="background:${V.col};opacity:.6"></i>Quadrat: ${V.lab}</span><span><i style="background:var(--fg);height:3px"></i>Gruppenmittel</span><span><i style="background:transparent;border-top:2px dashed var(--beta-ink);height:0;border-radius:0"></i>Gesamtmittel</span>`;
-  $("m1").innerHTML = meter(P1);
+  $("m1").innerHTML = meter(P1, v1);
   $("cl1").innerHTML = [
     `Jeder der zwölf Werte liegt ein Stück vom Gesamtmittel ${fmt(P1.gm, 0)} entfernt. Als Quadrat gezeichnet, ergeben alle zwölf Flächen zusammen die <b>Quadratsumme gesamt: QS gesamt = ${fmt(P1.qt, 0)}</b>. Große Quadrate gehören zu Personen, die weit vom Durchschnitt aller liegen. Diese Gesamtstreuung wird jetzt in zwei Teile zerlegt.`,
     `Jetzt zählt nur, wo die <b>Gruppe</b> liegt: Jede Person bekommt das Quadrat des Abstands ihres Gruppenmittels zum Gesamtmittel. Gruppe „ohne“ liegt 8 Punkte darüber: 4 Personen × 8² = 256. Gruppe „Beratung“ liegt genau auf dem Gesamtmittel: 0. Gruppe „Beratung + Gruppe“ liegt 8 darunter: 256. Zusammen <b>QS zwischen = ${fmt(P1.qz, 0)}</b>. Jede Person zählt mit, weil das Gruppenmittel für alle vier gilt. Das ist der Teil der Streuung, den die Versorgungsform erklärt: das <b>Signal</b>.`,
@@ -104,7 +112,7 @@ function draw3() {
   const e = +$("e3").value, w = +$("w3").value, P = parts(data(e, w));
   $("e3-v").textContent = `${fmt(e * 100, 0)} %`; $("w3-v").textContent = `${fmt(w * 100, 0)} %`;
   plot($("c3"), P, v3, 0, 72);
-  $("m3").innerHTML = meter(P);
+  $("m3").innerHTML = meter(P, v3);
   const sh = P.qt ? P.qz / P.qt : 0;
   $("cl3").innerHTML = `Die Gruppen erklären ${fmt(sh * 100, 0)} % der Gesamtfläche (QS zwischen ${fmt(P.qz, 0)} von ${fmt(P.qt, 0)}). ${e === 0 ? "Ohne Abstand der Gruppen gibt es keine Fläche „zwischen“: Alles ist Rauschen." : w === 0 ? "Ohne Streuung innerhalb liegen alle Werte auf ihrem Gruppenmittel: Alles ist Signal." : "Mehr Abstand vergrößert die Fläche „zwischen“ mit dem Quadrat; mehr Streuung innerhalb vergrößert die Fläche „innerhalb“, ebenfalls mit dem Quadrat. Verdoppeln Sie einen Regler: Die zugehörige Fläche vervierfacht sich."}`;
 }
