@@ -116,6 +116,15 @@ figcaption { font-size: 14px; font-weight: 600; }
 .meter .bar { height: 16px; border-radius: 4px; background: var(--highlight); position: relative; overflow: hidden; }
 .meter .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
 .meter .val { font: 600 14px var(--font-mono); text-align: right; }
+.meter .bar.stack { height: 22px; }
+.meter .bar.stack i { border-radius: 0; color: #fff; font: 600 12px var(--font-mono); display: flex; align-items: center; justify-content: center; }
+.meter .bar.stack i + i { border-left: 2px solid var(--surface); }
+.meter .bar i.off, .meter .row.off .bar i { opacity: .35; }
+.meter .mleg span.off { opacity: .55; }
+.meter .mleg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; padding-left: 200px; }
+.meter .mleg span.on { font-weight: 600; }
+.meter .mleg i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 560px) { .meter .mleg { padding-left: 0; font-size: 12.5px; } }
 @media (max-width: 560px) { .meter .row { grid-template-columns: 110px minmax(0, 1fr) 70px; font-size: 12.5px; } }
 .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 700px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
