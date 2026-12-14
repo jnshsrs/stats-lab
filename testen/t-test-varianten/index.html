@@ -6,9 +6,9 @@
 <title>Welcher t-Test? · Stats Lab</title>
 <meta name="description" content="Einstichproben-, gepaarter und ungepaarter t-Test an drei Beispielen aus der Physiotherapie, jeweils mit Hypothesen, Rechenweg, kritischem Wert und p-Wert.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/css/base.css?v=202612080943">
+<link rel="stylesheet" href="../../assets/css/base.css?v=202612142127">
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="t-test-varianten.css?v=202612080943">
+<link rel="stylesheet" href="t-test-varianten.css?v=202612142127">
 </head>
 <body>
 <header class="site-header">
@@ -114,7 +114,7 @@
     <div class="acc-body">
       <p class="text">Im Messpraktikum wird nicht nur der Trainingsarm gemessen, sondern auch der andere Arm, der nicht trainiert. Warum? Zwischen den beiden Messungen kann sich vieles ändern, das nichts mit dem Training zu tun hat: Die Messperson legt den Bindfaden beim zweiten Mal anders an, die Arme sind durch Bewegung wärmer und besser durchblutet, und extreme Erstmessungen nähern sich beim zweiten Mal der Mitte an (<a href="../../hintergrund/regression-mitte/">Regression zur Mitte</a>). Der Kontrollarm erlebt all das auch, nur nicht das Training. Die <b>Differenz der Differenzen</b> rechnet diese Einflüsse heraus:</p>
       <div class="formula" id="did-f"></div>
-      <p class="fict">Fiktiver Übungsdatensatz mit 12 Personen. Mit den echten Daten aus dem Messpraktikum rechnen Sie anschließend dieselben Schritte.</p>
+      <p class="fict">Fiktiver Übungsdatensatz mit 12 Personen. Mit den echten Daten aus dem Messpraktikum rechnen Sie anschließend im Reallabor (Abschnitt 5).</p>
       <div class="dl-bar"><span>Daten herunterladen:</span><a class="btn ghost" href="daten/bizeps-uebung.csv" download>CSV</a><a class="btn ghost" href="daten/bizeps-uebung.sav" download>SPSS (.sav)</a></div>
 
       <h3 class="ex-h"><span class="ex-no">1</span>Daten ansehen</h3>
@@ -144,20 +144,8 @@
         <div id="sol-i-text"></div>
       </div></details>
 
-      <h3 class="ex-h" id="praktikum"><span class="ex-no">6</span>Jetzt mit Ihren eigenen Daten aus dem Messpraktikum</h3>
-      <p class="text">Rechnen Sie die Schritte 2 bis 5 noch einmal mit den Daten, die Sie im Messpraktikum selbst erhoben haben: 10 Personen, Oberarmumfang am Trainings- und am Kontrollarm, vor und direkt nach dem Kettlebell-Training. Die Variablen heißen wie im Übungsdatensatz.</p>
-      <div class="dl-bar"><span>Praktikumsdaten herunterladen:</span><a class="btn ghost" href="daten/messpraktikum.sav" download>SPSS (.sav)</a><a class="btn ghost" href="daten/messpraktikum.csv" download>CSV</a></div>
-      <details class="sol"><summary>Lösung mit den Praktikumsdaten anzeigen</summary><div class="sol-body">
-        <div class="table-wrap"><table class="cmp-tab"><thead><tr><th>Person</th><th>Training vor</th><th>Training nach</th><th>Kontrolle vor</th><th>Kontrolle nach</th><th>Δ Training</th><th>Δ Kontrolle</th><th>Differenz der Differenzen</th></tr></thead><tbody><tr><td>1</td><td>35,5</td><td>35,8</td><td>35,5</td><td>35,5</td><td>+0,3</td><td>0,0</td><td>+0,3</td></tr><tr><td>2</td><td>32,0</td><td>32,0</td><td>31,5</td><td>31,5</td><td>0,0</td><td>0,0</td><td>0,0</td></tr><tr><td>3</td><td>36,0</td><td>37,0</td><td>36,0</td><td>36,0</td><td>+1,0</td><td>0,0</td><td>+1,0</td></tr><tr><td>4</td><td>31,0</td><td>31,0</td><td>30,0</td><td>30,0</td><td>0,0</td><td>0,0</td><td>0,0</td></tr><tr><td>5</td><td>34,0</td><td>35,0</td><td>34,0</td><td>34,0</td><td>+1,0</td><td>0,0</td><td>+1,0</td></tr><tr><td>6</td><td>34,0</td><td>34,0</td><td>34,0</td><td>34,0</td><td>0,0</td><td>0,0</td><td>0,0</td></tr><tr><td>7</td><td>32,5</td><td>32,5</td><td>32,0</td><td>33,5</td><td>0,0</td><td>+1,5</td><td>−1,5</td></tr><tr><td>8</td><td>32,5</td><td>34,0</td><td>32,0</td><td>32,0</td><td>+1,5</td><td>0,0</td><td>+1,5</td></tr><tr><td>9</td><td>38,0</td><td>39,2</td><td>38,5</td><td>38,5</td><td>+1,2</td><td>0,0</td><td>+1,2</td></tr><tr><td>10</td><td>37,5</td><td>39,0</td><td>37,5</td><td>37,5</td><td>+1,5</td><td>0,0</td><td>+1,5</td></tr></tbody></table></div>
-        <div class="table-wrap"><table class="cmp-tab"><thead><tr><th>Test (n = 10, df = 9)</th><th>Mittlere Veränderung</th><th>95-%-KI</th><th>t</th><th>p</th></tr></thead><tbody>
-          <tr><td>Gepaart, Trainingsarm</td><td>+0,65 cm</td><td>0,18 bis 1,12</td><td>3,16</td><td>0,012</td></tr>
-          <tr><td>Gepaart, Kontrollarm</td><td>+0,15 cm</td><td>−0,19 bis 0,49</td><td>1,00</td><td>0,34</td></tr>
-          <tr><td>Einstichprobe, Differenz der Differenzen</td><td>+0,50 cm</td><td>−0,17 bis 1,17</td><td>1,70</td><td>0,12</td></tr>
-        </tbody></table></div>
-        <p>Allein betrachtet nimmt der Trainingsarm signifikant zu. Mit Kontrollarm ist der Pump nicht mehr signifikant: Das KI der Differenz der Differenzen schließt die 0 ein.</p>
-        <p>Das liegt vor allem an <b>Person 7</b>: Ihr Trainingsarm bleibt gleich, ihr Kontrollarm wächst um 1,5 cm. Ohne Person 7 wäre die Differenz der Differenzen signifikant (+0,72 cm, p = 0,010). Diskutieren Sie: Messfehler, vertauschte Arme oder echte Schwankung? Und warum darf man einen Wert nicht einfach löschen, weil er das Ergebnis stört?</p>
-        <p>Auffällig sind auch die vielen Veränderungen von genau 0: Gemessen wurde mit Faden und Zollstock auf etwa 0,5 cm genau. Ein Pump von wenigen Millimetern geht in dieser Messgenauigkeit leicht unter.</p>
-      </div></details>
+      <h3 class="ex-h" id="praktikum"><span class="ex-no">6</span>Weiter mit Ihren eigenen Daten</h3>
+      <p class="text">Dieselben Schritte mit den Daten, die Sie im Messpraktikum selbst erhoben haben, rechnen Sie im <a href="#acc-5">Reallabor</a> (Abschnitt 5). Dort wartet zusätzlich eine Frage, die der Übungsdatensatz nicht stellt.</p>
 
       <details class="deep">
         <summary>Erklärung: Warum die Kontrolle funktioniert und wann nicht</summary>
@@ -241,6 +229,71 @@
     </div>
   </details>
 
+  <details class="acc" id="acc-5" open>
+    <summary><span class="acc-no">5</span><span class="acc-title">Reallabor: Ihre eigenen Bizeps-Daten<span class="acc-teaser">Praktische Übung mit den Messungen aus dem Praktikum: Was ist hier eigentlich ein Fall?</span></span></summary>
+    <div class="acc-body">
+      <p class="text">Im Messpraktikum haben <b>4 Probandinnen und Probanden</b> Kettlebell-Curls gemacht. Gemessen haben mehrere Messpersonen im Wechsel, jeweils Trainings- und Kontrollarm vor und direkt nach dem Training. So sind <b>10 Messreihen</b> entstanden, also 10 Zeilen in der Datei, aber nur 4 Personen. Genau darum geht es in dieser Übung. Bearbeiten Sie die Aufgaben als Hausaufgabe, am besten zu zweit.</p>
+      <div class="dl-bar"><span>Praktikumsdaten herunterladen:</span><a class="btn ghost" href="daten/messpraktikum.sav" download>SPSS (.sav)</a><a class="btn ghost" href="daten/messpraktikum.csv" download>CSV</a></div>
+      <p class="note">Variablen wie im Übungsdatensatz aus Abschnitt 3: id (Messreihe 1 bis 10), train_vor, train_nach, kontr_vor, kontr_nach, alle in cm.</p>
+
+      <h3 class="ex-h"><span class="ex-no">1</span>Auswerten wie in der Übung</h3>
+      <p class="text">Rechnen Sie die Schritte 2 bis 4 aus <a href="#acc-3">Abschnitt 3</a> mit diesen Daten: gepaarter t-Test am Trainingsarm, am Kontrollarm und Einstichproben-t-Test der Differenz der Differenzen. Behandeln Sie dabei jede Zeile als eigene Person, so wie es SPSS ohne weitere Angaben auch tut.</p>
+      <details class="sol"><summary>Lösung anzeigen</summary><div class="sol-body">
+        <div class="table-wrap"><table class="cmp-tab"><thead><tr><th>Messreihe</th><th>Training vor</th><th>Training nach</th><th>Kontrolle vor</th><th>Kontrolle nach</th><th>Δ Training</th><th>Δ Kontrolle</th><th>Differenz der Differenzen</th></tr></thead><tbody><tr><td>1</td><td>35,5</td><td>35,8</td><td>35,5</td><td>35,5</td><td>+0,3</td><td>0,0</td><td>+0,3</td></tr><tr><td>2</td><td>32,0</td><td>32,0</td><td>31,5</td><td>31,5</td><td>0,0</td><td>0,0</td><td>0,0</td></tr><tr><td>3</td><td>36,0</td><td>37,0</td><td>36,0</td><td>36,0</td><td>+1,0</td><td>0,0</td><td>+1,0</td></tr><tr><td>4</td><td>31,0</td><td>31,0</td><td>30,0</td><td>30,0</td><td>0,0</td><td>0,0</td><td>0,0</td></tr><tr><td>5</td><td>34,0</td><td>35,0</td><td>34,0</td><td>34,0</td><td>+1,0</td><td>0,0</td><td>+1,0</td></tr><tr><td>6</td><td>34,0</td><td>34,0</td><td>34,0</td><td>34,0</td><td>0,0</td><td>0,0</td><td>0,0</td></tr><tr><td>7</td><td>32,5</td><td>32,5</td><td>32,0</td><td>33,5</td><td>0,0</td><td>+1,5</td><td>−1,5</td></tr><tr><td>8</td><td>32,5</td><td>34,0</td><td>32,0</td><td>32,0</td><td>+1,5</td><td>0,0</td><td>+1,5</td></tr><tr><td>9</td><td>38,0</td><td>39,2</td><td>38,5</td><td>38,5</td><td>+1,2</td><td>0,0</td><td>+1,2</td></tr><tr><td>10</td><td>37,5</td><td>39,0</td><td>37,5</td><td>37,5</td><td>+1,5</td><td>0,0</td><td>+1,5</td></tr></tbody></table></div>
+        <div class="table-wrap"><table class="cmp-tab"><thead><tr><th>Test (10 Zeilen, df = 9)</th><th>Mittlere Veränderung</th><th>95-%-KI</th><th>t</th><th>p</th></tr></thead><tbody>
+          <tr><td>Gepaart, Trainingsarm</td><td>+0,65 cm</td><td>0,18 bis 1,12</td><td>3,16</td><td>0,012</td></tr>
+          <tr><td>Gepaart, Kontrollarm</td><td>+0,15 cm</td><td>−0,19 bis 0,49</td><td>1,00</td><td>0,34</td></tr>
+          <tr><td>Einstichprobe, Differenz der Differenzen</td><td>+0,50 cm</td><td>−0,17 bis 1,17</td><td>1,70</td><td>0,12</td></tr>
+        </tbody></table></div>
+        <p>Allein betrachtet nimmt der Trainingsarm signifikant zu. Mit Kontrollarm ist der Pump nicht mehr signifikant: Das KI der Differenz der Differenzen schließt die 0 ein.</p>
+        <p>Das liegt vor allem an <b>Messreihe 7</b>: Der Trainingsarm bleibt gleich, der Kontrollarm wächst um 1,5 cm. Ohne Messreihe 7 wäre die Differenz der Differenzen signifikant (+0,72 cm, p = 0,010). Diskutieren Sie: Messfehler, vertauschte Arme oder echte Schwankung? Und warum darf man einen Wert nicht einfach löschen, weil er das Ergebnis stört?</p>
+        <p>Auffällig sind auch die vielen Veränderungen von genau 0: Gemessen wurde mit Faden und Zollstock auf etwa 0,5 cm genau. Ein Pump von wenigen Millimetern geht in dieser Messgenauigkeit leicht unter.</p>
+      </div></details>
+
+      <h3 class="ex-h"><span class="ex-no">2</span>Was ist hier ein Fall?</h3>
+      <p class="text">Die Datei hat 10 Zeilen, der t-Test rechnet mit df = 9. Gemessen wurden aber nur 4 Personen. Erklären Sie, warum das ein Problem ist. Wie viele voneinander unabhängige Beobachtungen stecken wirklich in den Daten? In welche Richtung verzerrt der Fehler Standardfehler, Konfidenzintervall und p-Wert?</p>
+      <details class="sol"><summary>Lösung anzeigen</summary><div class="sol-body">
+        <p>Unabhängig sind nur die <b>4 Personen</b>. Mehrere Messreihen an derselben Person teilen alles, was diese Person ausmacht: ihren Armumfang, wie stark ihr Arm auf das Training anschwillt, wie gut ihr Arm zu messen ist. Zwei Zeilen derselben Person sind sich deshalb ähnlicher als zwei Zeilen verschiedener Personen. Die zweite Messreihe an derselben Person bringt weniger neue Information als eine neue Person.</p>
+        <p>Der t-Test weiß das nicht. Er zählt 10 unabhängige Fälle, teilt die Streuung durch √10 statt durch √4 und rechnet mit df = 9 statt df = 3. Der <b>Standardfehler wird zu klein</b>, das <b>Konfidenzintervall zu schmal</b>, der <b>p-Wert zu klein</b>. Ein Ergebnis sieht dadurch sicherer aus, als es ist. Man nennt diesen Fehler <b>Pseudoreplikation</b>: Messwiederholungen werden behandelt, als wären es neue Personen.</p>
+        <p>Für Ihre Daten heißt das: Schon mit 10 Zeilen war die Differenz der Differenzen nicht signifikant. Richtig gerechnet wird die Unsicherheit noch größer. Das Problem kennen Sie aus dem Block <a href="../../gemischte-modelle/abhaengige-daten/">Abhängige Daten</a>.</p>
+      </div></details>
+
+      <h3 class="ex-h"><span class="ex-no">3</span>Pro Person auswerten</h3>
+      <p class="text">Ergänzen Sie in der Datei eine Variable <code>proband</code> und tragen Sie aus Ihrem Messprotokoll ein, welche Person in welcher Messreihe gemessen wurde (A bis D). Berechnen Sie die Differenz der Differenzen pro Zeile und mitteln Sie sie pro Person. Testen Sie die 4 Personenmittelwerte mit einem Einstichproben-t-Test gegen 0. Vergleichen Sie df, kritischen t-Wert und die Breite des Konfidenzintervalls mit Aufgabe 1.</p>
+      <p class="note">SPSS: Transformieren → Variable berechnen (did = (train_nach − train_vor) − (kontr_nach − kontr_vor)). Dann Daten → Aggregieren, Break-Variable proband, Mittelwert von did in ein neues Datenblatt schreiben. Dort Analysieren → Mittelwerte vergleichen → t-Test bei einer Stichprobe, Testwert 0.</p>
+      <details class="sol"><summary>Lösung anzeigen</summary><div class="sol-body">
+        <p>Die genauen Zahlen hängen von Ihrer Zuordnung ab. Die Richtung ist aber immer dieselbe:</p>
+        <ul>
+          <li><b>Freiheitsgrade:</b> df = 3 statt 9. Der kritische t-Wert steigt von 2,26 auf 3,18.</li>
+          <li><b>Standardfehler:</b> geteilt wird durch √4 = 2 statt durch √10 ≈ 3,16.</li>
+          <li><b>Konfidenzintervall:</b> Bei ähnlicher Streuung wird es etwa doppelt so breit, grob ±1,5 cm statt ±0,7 cm um den Mittelwert. Die Personenmittel streuen meist etwas weniger als einzelne Zeilen, weil sich Messfehler beim Mitteln teilweise ausgleichen. Das mildert den Effekt, hebt ihn aber nicht auf.</li>
+          <li><b>Mittelwert:</b> Er bleibt ähnlich. Gleich bleibt er nur, wenn jede Person gleich viele Messreihen hat. Bei 10 Messreihen auf 4 Personen ist das nicht der Fall, Personen mit mehr Messreihen zählen in Aufgabe 1 stärker.</li>
+        </ul>
+        <p>Fazit: Mit 4 Personen lässt sich ein Pump von einem halben Zentimeter nicht nachweisen. Das ist kein Versagen der Statistik, sondern eine ehrliche Auskunft: Für diese Frage reichen die Daten nicht.</p>
+      </div></details>
+
+      <h3 class="ex-h"><span class="ex-no">4</span>Das Praktikum besser planen</h3>
+      <p class="text">Angenommen, Sie wiederholen das Praktikum im nächsten Semester mit derselben Zeit und derselben Gruppe. Was würden Sie ändern, damit die Daten die Frage „Gibt es einen Pump?“ besser beantworten? Denken Sie an Fallzahl, Messpersonen, Messmethode und Ausreißer wie Messreihe 7.</p>
+      <details class="sol"><summary>Lösung anzeigen</summary><div class="sol-body">
+        <ul>
+          <li><b>Mehr Personen statt mehr Messreihen:</b> Jede Teilnehmerin trainiert selbst. 16 Personen mit je einer Messreihe liefern mehr Information als 4 Personen mit je vier.</li>
+          <li><b>Eine feste Messperson pro Proband:</b> Wechselnde Messpersonen bringen zusätzliche Streuung ins Spiel. Wer vorher misst, misst auch nachher.</li>
+          <li><b>Messstelle markieren, Maßband statt Faden:</b> Die Auflösung von 0,5 cm ist so groß wie der gesuchte Effekt. Ein Hautmarker an der dicksten Stelle und ein Maßband mit Millimeterskala machen den Messfehler kleiner.</li>
+          <li><b>Verblinden:</b> Die Messperson weiß nicht, welcher Arm trainiert hat. Sonst misst sie den Trainingsarm womöglich unbewusst großzügiger.</li>
+          <li><b>Trainingsarm zufällig zuteilen:</b> per Münzwurf rechts oder links, damit Händigkeit den Effekt nicht verzerrt.</li>
+          <li><b>Ausreißer klären, nicht löschen:</b> Eine Zeile wie Messreihe 7 sofort im Protokoll prüfen (Arme vertauscht? Ablesefehler?) und notieren. Nachträglich löschen, weil das Ergebnis dann schöner wird, ist nicht erlaubt.</li>
+        </ul>
+      </div></details>
+
+      <details class="deep">
+        <summary>Vertiefung: Alle Messreihen nutzen statt mitteln</summary>
+        <div class="deep-body">
+          <p>Das Mitteln pro Person in Aufgabe 3 ist der einfachste korrekte Weg, verschenkt aber Information: Ob eine Person eine oder vier Messreihen hat, spielt danach keine Rolle mehr. Ein <b>gemischtes Modell</b> nutzt alle 10 Zeilen und berücksichtigt trotzdem, dass sie zu 4 Personen gehören, über einen Zufallsachsenabschnitt pro Proband. Dann lässt sich sogar schätzen, wie viel der Streuung auf die Personen und wie viel auf die Messungen entfällt. Bei nur 4 Personen ist diese Schätzung allerdings sehr unsicher. Wie das funktioniert, zeigt die Station <a href="../../gemischte-modelle/warum/">Warum gemischte Modelle?</a></p>
+        </div>
+      </details>
+    </div>
+  </details>
+
   <section class="block" aria-labelledby="dec-h">
     <span class="eyebrow">Entscheidungshilfe</span>
     <h2 id="dec-h">Welcher t-Test passt?</h2>
@@ -264,10 +317,10 @@
 </footer>
 <script src="../../assets/vendor/katex/katex.min.js"></script>
 <script src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
-<script src="../../assets/js/tex.js?v=202612080943"></script>
-<script src="daten/bizeps-uebung.js?v=202612080943"></script>
-<script src="bizeps-did.js?v=202612080943"></script>
-<script src="t-test-varianten.js?v=202612080943"></script>
-<script src="../../assets/js/path.js?v=202612080943"></script>
+<script src="../../assets/js/tex.js?v=202612142127"></script>
+<script src="daten/bizeps-uebung.js?v=202612142127"></script>
+<script src="bizeps-did.js?v=202612142127"></script>
+<script src="t-test-varianten.js?v=202612142127"></script>
+<script src="../../assets/js/path.js?v=202612142127"></script>
 </body>
 </html>
