@@ -1,5 +1,5 @@
 /* Stats Lab · Exkurs: Ist die Mitte des Konfidenzintervalls wahrscheinlicher?
-   Messpraktikum Trainingsarm: n = 10, Mittelwert 0,65 cm, SD 0,65 cm. Drei Lesarten: falsche Glocke über μ,
+   Messpraktikum Trainingsarm, Mittel pro Person: n = 4, Mittelwert 1,30 cm, SD 0,573 cm. Drei Lesarten: falsche Glocke über μ,
    Intervall-Leiter um ein festes μ, Kompatibilitätskurve (p-Wert-Funktion). */
 (() => {
 "use strict";
@@ -7,16 +7,16 @@ const $ = id => document.getElementById(id);
 if (!$("km")) return;
 const { tcdf, tinv } = window.REG;
 const fmt = (x, d = 2) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−");
-const n = 10, xb = 0.65, sd = 0.6502, se = sd / Math.sqrt(n), df = n - 1, tc = tinv(0.975, df), lo = xb - tc * se, hi = xb + tc * se;
-let W = 900; const H = 320, L = 60, R = 20, T = 20, B = 64, X0 = -0.4, X1 = 1.7;
+const n = 4, xb = 1.30, sd = 0.57300, se = sd / Math.sqrt(n), df = n - 1, tc = tinv(0.975, df), lo = xb - tc * se, hi = xb + tc * se;
+let W = 900; const H = 320, L = 60, R = 20, T = 20, B = 64, X0 = -0.6, X1 = 3.2;
 const sx = v => L + (v - X0) / (X1 - X0) * (W - L - R), sy = v => H - B - v * (H - T - B);
 const pv = m => 2 * (1 - tcdf(Math.abs(xb - m) / se, df));
 const tdens = t => Math.pow(1 + t * t / df, -(df + 1) / 2);
 let view = 0;
 function axis() {
   let s = "";
-  const st = W < 600 ? 0.4 : 0.2;
-  for (let v = -0.4; v <= 1.701; v += st) { const x = sx(+v.toFixed(1)); s += `<line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" stroke="var(--grid)"/><text x="${x}" y="${H - B + 18}" text-anchor="middle">${fmt(+v.toFixed(1), 1)}</text>`; }
+  const st = W < 600 ? 1 : 0.5;
+  for (let v = -0.5; v <= 3.001; v += st) { const x = sx(+v.toFixed(1)); s += `<line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" stroke="var(--grid)"/><text x="${x}" y="${H - B + 18}" text-anchor="middle">${fmt(+v.toFixed(1), 1)}</text>`; }
   s += `<text x="${W - R}" y="${H - 8}" text-anchor="end">Zunahme des Oberarmumfangs in cm (Parameter μ)</text>`;
   return s;
 }
@@ -32,7 +32,7 @@ function draw() {
     s += `<text x="${W < 600 ? W - R : sx(xb) + 70}" y="${sy(W < 600 ? 0.97 : 0.78)}" text-anchor="${W < 600 ? "end" : "start"}" class="bad">„Wahrscheinlichkeit, dass μ hier liegt“?</text>`;
     s += `<g transform="translate(${W < 600 ? L + 24 : sx(xb) - 40},${W < 600 ? sy(0.7) : sy(0.86) - 22})"><circle r="16" cx="0" cy="0" fill="var(--beta-ink)"/><path d="M-7,-7 L7,7 M7,-7 L-7,7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
     s += ciBar(H - B - 12) + `<text x="${sx(lo)}" y="${H - B - 22}" text-anchor="middle">${fmt(lo, 2)}</text><text x="${sx(hi)}" y="${H - B - 22}" text-anchor="middle">${fmt(hi, 2)}</text>`;
-    txt.innerHTML = "<b>So nicht:</b> Diese Glocke würde μ eine Wahrscheinlichkeitsverteilung geben, als wäre μ eine Zufallsgröße. Im frequentistischen Rahmen ist μ aber ein fester, unbekannter Wert. Ob er im Intervall 0,18 bis 1,12 liegt, ist schlicht wahr oder falsch, auch wenn wir es nicht wissen.";
+    txt.innerHTML = "<b>So nicht:</b> Diese Glocke würde μ eine Wahrscheinlichkeitsverteilung geben, als wäre μ eine Zufallsgröße. Im frequentistischen Rahmen ist μ aber ein fester, unbekannter Wert. Ob er im Intervall 0,39 bis 2,21 liegt, ist schlicht wahr oder falsch, auch wenn wir es nicht wissen.";
   } else if (view === 1) {
     const mu = 0.6; let a = 7;
     const rnd = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
@@ -57,8 +57,8 @@ function draw() {
     const m0 = +$("km-mu").value, p0 = pv(m0), ok = p0 >= 0.05;
     $("km-mu-v").textContent = fmt(m0, 2) + " cm";
     s += `<line x1="${sx(m0)}" x2="${sx(m0)}" y1="${sy(0)}" y2="${sy(p0)}" stroke="var(--fg)" stroke-width="1.6"/><circle cx="${sx(m0)}" cy="${sy(p0)}" r="7" fill="${ok ? "var(--therapie)" : "var(--beta-ink)"}" stroke="var(--surface)" stroke-width="2"/>`;
-    s += `<text x="${sx(m0) + (m0 > 1.2 ? -10 : 10)}" y="${sy(p0) - 10}" text-anchor="${m0 > 1.2 ? "end" : "start"}" class="strong">p = ${p0 < 0.001 ? "< 0,001" : fmt(p0, 3)}</text>`;
-    txt.innerHTML = `<span class="flag">Vertiefung</span> <b>Kompatibilitätskurve:</b> Für jeden denkbaren Wert μ₀ zeigt die Kurve den p-Wert des t-Tests „H0: μ = μ₀“. An der Punktschätzung 0,65 ist p = 1, an den Grenzen des Intervalls genau 0,05. Das 95-%-KI sind also alle Werte, die ein Test mit α = 5 % nicht verwerfen würde. Für μ₀ = ${fmt(m0, 2)} cm: p = ${p0 < 0.001 ? "< 0,001" : fmt(p0, 3)}, ${ok ? "mit den Daten vereinbar, liegt im Intervall" : "nicht vereinbar, liegt außerhalb"}. Die Kurve sieht aus wie eine Glocke, ist aber keine: Ihre Höhe ist ein p-Wert, keine Wahrscheinlichkeit für μ, und die Fläche darunter bedeutet nichts.`;
+    s += `<text x="${sx(m0) + (m0 > 2.2 ? -10 : 10)}" y="${sy(p0) - 10}" text-anchor="${m0 > 2.2 ? "end" : "start"}" class="strong">p = ${p0 < 0.001 ? "< 0,001" : fmt(p0, 3)}</text>`;
+    txt.innerHTML = `<span class="flag">Vertiefung</span> <b>Kompatibilitätskurve:</b> Für jeden denkbaren Wert μ₀ zeigt die Kurve den p-Wert des t-Tests „H0: μ = μ₀“. An der Punktschätzung 1,30 ist p = 1, an den Grenzen des Intervalls genau 0,05. Das 95-%-KI sind also alle Werte, die ein Test mit α = 5 % nicht verwerfen würde. Für μ₀ = ${fmt(m0, 2)} cm: p = ${p0 < 0.001 ? "< 0,001" : fmt(p0, 3)}, ${ok ? "mit den Daten vereinbar, liegt im Intervall" : "nicht vereinbar, liegt außerhalb"}. Die Kurve sieht aus wie eine Glocke, ist aber keine: Ihre Höhe ist ein p-Wert, keine Wahrscheinlichkeit für μ, und die Fläche darunter bedeutet nichts.`;
   }
   $("km").innerHTML = s;
 }
