@@ -283,3 +283,7 @@ table.qs td.sq { color: var(--muted); }
 .sq-sum { font: 600 15px var(--font-mono); }
 .seg.wide.three3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) { .seg.wide.three3 { grid-template-columns: minmax(0, 1fr); } }
+
+.two-charts.sn figure.off .formula { opacity: .55; }
+.two-charts.sn .formula .katex-display { margin: 0; }
+h3.sub { font-size: 16px; margin: 22px 0 8px; }

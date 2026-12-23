@@ -6,16 +6,17 @@
 const $ = id => document.getElementById(id);
 const { fmt, pick, mean } = window.GM;
 const { NS, COL, tz } = window.VA;
+const { tcdf, fcdf } = window.REG;
 const TB = (t, fb) => window.katex ? texBlock(t) : fb;
 const BASE = [[40, 42, 46, 48], [30, 35, 37, 42], [22, 27, 29, 34]], LET = ["A", "B", "C"];
 const PEOPLE = BASE.flatMap((g, j) => g.map((v, i) => ({ j, i, id: `${LET[j]}${i + 1}` })));
 // Werte mit Reglern: Gruppenabstand e und Streuung innerhalb w als Faktoren auf die Grunddaten
 const data = (e = 1, w = 1) => { const gm0 = mean(BASE.flat()); return BASE.map(g => { const m = mean(g); return g.map(v => gm0 + e * (m - gm0) + w * (v - m)); }); };
-function parts(G) {
-  const gm = mean(G.flat()), ms = G.map(mean);
-  const rows = PEOPLE.map(p => { const y = G[p.j][p.i], t = y - gm, a = ms[p.j] - gm, b = y - ms[p.j]; return { ...p, y, t, a, b }; });
+function parts(G, groups = [0, 1, 2]) {
+  const gm = mean(groups.flatMap(j => G[j])), ms = G.map(mean);
+  const rows = PEOPLE.map((p, pk) => ({ ...p, pk })).filter(p => groups.includes(p.j)).map(p => { const y = G[p.j][p.i], t = y - gm, a = ms[p.j] - gm, b = y - ms[p.j]; return { ...p, y, t, a, b }; });
   const S = k => rows.reduce((s, r) => s + r[k] ** 2, 0);
-  return { gm, ms, rows, qt: S("t"), qz: S("a"), qi: S("b") };
+  return { gm, ms, rows, groups, qt: S("t"), qz: S("a"), qi: S("b") };
 }
 const VIEW = [
   { key: "t", lab: "Abweichung vom Gesamtmittel", col: "var(--muted)", op: 0.2, name: "QS gesamt" },
@@ -27,7 +28,7 @@ let sel = 0;
 /* Zeichnung: Punkte, Mittelwertlinien, Quadrate mit gleichem Maßstab in x und y */
 function plot(el, P, v, y0, y1) {
   const W = 900, H = 470, L = 54, R = 20, T = 46, B = 56, pxu = (H - T - B) / (y1 - y0), sy = y => T + (y1 - y) * pxu;
-  const step = 58, gap = 36, x0 = L + 30, sx = p => x0 + (p.j * 4 + p.i) * step + p.j * gap;
+  const k = P.groups.length, step = 58, gap = k === 2 ? 120 : 36, x0 = L + (W - L - R - (4 * k * step + (k - 1) * gap)) / 2 + 14, gi = j => P.groups.indexOf(j), sx = p => x0 + (gi(p.j) * 4 + p.i) * step + gi(p.j) * gap;
   let s = "";
   for (let y = Math.ceil(y0 / 10) * 10; y <= y1; y += 10) s += `<line x1="${L}" x2="${W - R}" y1="${sy(y)}" y2="${sy(y)}" stroke="var(--grid)"/><text x="${L - 8}" y="${sy(y) + 4}" text-anchor="end">${y}</text>`;
   s += `<text x="16" y="${(T + H - B) / 2}" transform="rotate(-90 16 ${(T + H - B) / 2})" text-anchor="middle">Belastung (ZBI)</text>`;
@@ -41,14 +42,14 @@ function plot(el, P, v, y0, y1) {
   });
   // Mittelwerte
   s += `<line x1="${L}" x2="${W - R}" y1="${sy(P.gm)}" y2="${sy(P.gm)}" stroke="var(--beta-ink)" stroke-width="2" stroke-dasharray="7 5"/><text x="${W - R}" y="${sy(P.gm) - 6}" text-anchor="end" class="strong halo" style="fill:var(--beta-ink)">Gesamtmittel ${fmt(P.gm, 1)}</text>`;
-  [0, 1, 2].forEach(j => { const xa = sx({ j, i: 0 }) - 16, xb = sx({ j, i: 3 }) + 16; s += `<line x1="${xa}" x2="${xb}" y1="${sy(P.ms[j])}" y2="${sy(P.ms[j])}" stroke="var(--fg)" stroke-width="3"/><text x="${(xa + xb) / 2}" y="${H - B + 20}" text-anchor="middle" class="strong">${NS[j]}</text><text x="${(xa + xb) / 2}" y="${H - B + 36}" text-anchor="middle">Gruppenmittel ${fmt(P.ms[j], 1)}</text>`; });
+  P.groups.forEach(j => { const xa = sx({ j, i: 0 }) - 16, xb = sx({ j, i: 3 }) + 16; s += `<line x1="${xa}" x2="${xb}" y1="${sy(P.ms[j])}" y2="${sy(P.ms[j])}" stroke="var(--fg)" stroke-width="3"/><text x="${(xa + xb) / 2}" y="${H - B + 20}" text-anchor="middle" class="strong">${NS[j]}</text><text x="${(xa + xb) / 2}" y="${H - B + 36}" text-anchor="middle">Gruppenmittel ${fmt(P.ms[j], 1)}</text>`; });
   // Abweichungsstrecken und Punkte
   P.rows.forEach((r, k) => {
     const x = sx(r), ref = v === 0 ? P.gm : P.ms[r.j];
     if (v !== 1) s += `<line x1="${x}" x2="${x}" y1="${sy(r.y)}" y2="${sy(ref)}" stroke="${V.col}" stroke-width="2"/>`;
     else s += `<line x1="${x}" x2="${x}" y1="${sy(P.ms[r.j])}" y2="${sy(P.gm)}" stroke="${V.col}" stroke-width="2"/>`;
-    s += `<circle cx="${x}" cy="${sy(r.y)}" r="${k === sel && el.id === "c1" ? 7 : 5}" fill="${COL[r.j]}" stroke="var(--surface)" stroke-width="1.5"/>`;
-    if (el.id === "c1") s += `<text x="${x}" y="${sy(r.y) + (r.y >= P.ms[r.j] ? -10 : 18)}" text-anchor="middle" class="${k === sel ? "strong" : ""} halo">${r.id}</text>`;
+    s += `<circle cx="${x}" cy="${sy(r.y)}" r="${r.pk === sel && el.id === "c1" ? 7 : 5}" fill="${COL[r.j]}" stroke="var(--surface)" stroke-width="1.5"/>`;
+    if (el.id === "c1") s += `<text x="${x}" y="${sy(r.y) + (r.y >= P.ms[r.j] ? -10 : 18)}" text-anchor="middle" class="${r.pk === sel ? "strong" : ""} halo">${r.id}</text>`;
   });
   el.innerHTML = s;
 }
@@ -60,25 +61,49 @@ const meter = (P, v) => {
     `<div class="mleg"><span class="${on(1).trim()}"><i style="background:var(--therapie)"></i>QS zwischen (Signal): ${fmt(P.qz, 0)} = ${fmt(pz, 0)} %</span><span class="${on(2).trim()}"><i style="background:var(--kontrolle)"></i>QS innerhalb (Rauschen): ${fmt(P.qi, 0)} = ${fmt(pi, 0)} %</span></div>`;
 };
 
-/* ---------- 1 Drei Arten zu streuen ---------- */
-let v1 = 0;
-const P1 = parts(data());
+/* ---------- 1 Drei Arten zu streuen (wahlweise erst zwei Gruppen wie beim t-Test) ---------- */
+let v1 = 0, g1 = 3;
+const P1 = parts(data()), P1two = parts(data(), [0, 2]);
+const nm = j => `„${NS[j]}“`;
 function draw1() {
-  plot($("c1"), P1, v1, 15, 55);
+  const P = g1 === 2 ? P1two : P1, N = P.rows.length, k = P.groups.length;
+  $("c1").setAttribute("aria-label", `${N} Werte in ${k} Gruppen mit Abweichungsquadraten`);
+  plot($("c1"), P, v1, 15, 55);
   const V = VIEW[v1];
   $("leg1").innerHTML = `<span><i style="background:${V.col};opacity:.6"></i>Quadrat: ${V.lab}</span><span><i style="background:var(--fg);height:3px"></i>Gruppenmittel</span><span><i style="background:transparent;border-top:2px dashed var(--beta-ink);height:0;border-radius:0"></i>Gesamtmittel</span>`;
-  $("m1").innerHTML = meter(P1, v1);
+  $("m1").innerHTML = meter(P, v1);
+  const dist = P.groups.map(j => { const d = P.ms[j] - P.gm; return Math.abs(d) < 0.01 ? `${nm(j)} liegt genau auf dem Gesamtmittel: 0` : `${nm(j)} liegt ${fmt(Math.abs(d), 0)} Punkte ${d > 0 ? "darüber" : "darunter"}: 4 Personen × ${fmt(Math.abs(d), 0)}² = ${fmt(4 * d * d, 0)}`; }).join(". ");
   $("cl1").innerHTML = [
-    `Jeder der zwölf Werte liegt ein Stück vom Gesamtmittel ${fmt(P1.gm, 0)} entfernt. Als Quadrat gezeichnet, ergeben alle zwölf Flächen zusammen die <b>Quadratsumme gesamt: QS gesamt = ${fmt(P1.qt, 0)}</b>. Große Quadrate gehören zu Personen, die weit vom Durchschnitt aller liegen. Diese Gesamtstreuung wird jetzt in zwei Teile zerlegt.`,
-    `Jetzt zählt nur, wo die <b>Gruppe</b> liegt: Jede Person bekommt das Quadrat des Abstands ihres Gruppenmittels zum Gesamtmittel. Gruppe „ohne“ liegt 8 Punkte darüber: 4 Personen × 8² = 256. Gruppe „Beratung“ liegt genau auf dem Gesamtmittel: 0. Gruppe „Beratung + Gruppe“ liegt 8 darunter: 256. Zusammen <b>QS zwischen = ${fmt(P1.qz, 0)}</b>. Jede Person zählt mit, weil das Gruppenmittel für alle vier gilt. Das ist der Teil der Streuung, den die Versorgungsform erklärt: das <b>Signal</b>.`,
-    `Jetzt zählt nur, wie weit jede Person von ihrem <b>eigenen Gruppenmittel</b> entfernt liegt. Die Quadrate sind viel kleiner: <b>QS innerhalb = ${fmt(P1.qi, 0)}</b>. Das ist die Streuung, die die Gruppe nicht erklärt, etwa weil Angehörige unterschiedlich belastbar sind: das <b>Rauschen</b>. Und nun das Entscheidende: ${fmt(P1.qz, 0)} + ${fmt(P1.qi, 0)} = ${fmt(P1.qt, 0)}. Die Gesamtfläche zerfällt genau in die beiden Teile.`
+    `Jeder der ${N} Werte liegt ein Stück vom Gesamtmittel ${fmt(P.gm, 0)} entfernt. Als Quadrat gezeichnet, ergeben alle ${N} Flächen zusammen die <b>Quadratsumme gesamt: QS gesamt = ${fmt(P.qt, 0)}</b>. Große Quadrate gehören zu Personen, die weit vom Durchschnitt aller liegen. Diese Gesamtstreuung wird jetzt in zwei Teile zerlegt.`,
+    `Jetzt zählt nur, wo die <b>Gruppe</b> liegt: Jede Person bekommt das Quadrat des Abstands ihres Gruppenmittels zum Gesamtmittel. ${dist}. Zusammen <b>QS zwischen = ${fmt(P.qz, 0)}</b>. Jede Person zählt mit, weil das Gruppenmittel für alle vier gilt. Das ist der Teil der Streuung, den die Versorgungsform erklärt: das <b>Signal</b>.`,
+    `Jetzt zählt nur, wie weit jede Person von ihrem <b>eigenen Gruppenmittel</b> entfernt liegt. Die Quadrate sind viel kleiner: <b>QS innerhalb = ${fmt(P.qi, 0)}</b>. Das ist die Streuung, die die Gruppe nicht erklärt, etwa weil Angehörige unterschiedlich belastbar sind: das <b>Rauschen</b>. Und nun das Entscheidende: ${fmt(P.qz, 0)} + ${fmt(P.qi, 0)} = ${fmt(P.qt, 0)}. Die Gesamtfläche zerfällt genau in die beiden Teile.`
   ][v1];
+  drawSN(P);
   const hl = c => (c === "t" && v1 === 0) || (c === "a" && v1 === 1) || (c === "b" && v1 === 2) ? ' class="hl"' : "";
   const sq = (c, x) => `<td${hl(c)}>${fmt(x, 0)}</td><td${hl(c) ? ' class="hl sq"' : ' class="sq"'}>${fmt(x * x, 0)}</td>`;
   $("t1").innerHTML = `<thead><tr><th>Person</th><th>Gruppe</th><th>Wert</th><th${hl("t")}>Wert − Gesamtmittel</th><th${hl("t")}>Quadrat</th><th${hl("a")}>Gruppenmittel − Gesamtmittel</th><th${hl("a")}>Quadrat</th><th${hl("b")}>Wert − Gruppenmittel</th><th${hl("b")}>Quadrat</th></tr></thead><tbody>` +
-    P1.rows.map((r, k) => `<tr data-k="${k}" class="${k === sel ? "sel" : ""}" tabindex="0"><td>${r.id}</td><td>${NS[r.j]}</td><td>${fmt(r.y, 0)}</td>${sq("t", r.t)}${sq("a", r.a)}${sq("b", r.b)}</tr>`).join("") +
-    `<tr class="tot"><td colspan="3">Summe der Quadrate</td><td${hl("t")}></td><td${hl("t")}>${fmt(P1.qt, 0)}</td><td${hl("a")}></td><td${hl("a")}>${fmt(P1.qz, 0)}</td><td${hl("b")}></td><td${hl("b")}>${fmt(P1.qi, 0)}</td></tr></tbody>`;
+    P.rows.map(r => `<tr data-k="${r.pk}" class="${r.pk === sel ? "sel" : ""}" tabindex="0"><td>${r.id}</td><td>${NS[r.j]}</td><td>${fmt(r.y, 0)}</td>${sq("t", r.t)}${sq("a", r.a)}${sq("b", r.b)}</tr>`).join("") +
+    `<tr class="tot"><td colspan="3">Summe der Quadrate</td><td${hl("t")}></td><td${hl("t")}>${fmt(P.qt, 0)}</td><td${hl("a")}></td><td${hl("a")}>${fmt(P.qz, 0)}</td><td${hl("b")}></td><td${hl("b")}>${fmt(P.qi, 0)}</td></tr></tbody>`;
 }
+/* Signal geteilt durch Rauschen: t-Test und Varianzzerlegung nebeneinander */
+function drawSN(P) {
+  const k = P.groups.length, N = P.rows.length, d1 = k - 1, d2 = N - k, mqz = P.qz / d1, mqi = P.qi / d2, F = mqz / mqi, pF = 1 - fcdf(F, d1, d2);
+  $("sn-f").innerHTML = TB(String.raw`\begin{aligned} F &= \frac{\text{Signal}}{\text{Rauschen}} = \frac{MQ_{\text{zwischen}}}{MQ_{\text{innerhalb}}} = \frac{QS_{\text{zwischen}} / (k-1)}{QS_{\text{innerhalb}} / (N-k)} \\ &= \frac{${tz(fmt(P.qz, 0))} / ${d1}}{${tz(fmt(P.qi, 0))} / ${d2}} = \frac{${tz(fmt(mqz, 1))}}{${tz(fmt(mqi, 2))}} = ${tz(fmt(F, 2))} \end{aligned}`, `F = ${fmt(mqz, 1)} / ${fmt(mqi, 2)} = ${fmt(F, 2)}`);
+  $("sn-fn").innerHTML = `Signal ist die Streuung der Gruppenmittel um das Gesamtmittel (QS zwischen geteilt durch k − 1 = ${d1}), Rauschen die Streuung der Werte um ihr Gruppenmittel (QS innerhalb geteilt durch N − k = ${d2}). p = ${fmt(pF, 4)}.`;
+  if (k === 2) {
+    const [a, b] = P.groups, diff = P.ms[a] - P.ms[b], se = Math.sqrt(mqi * (1 / 4 + 1 / 4)), t = diff / se, pt = 2 * (1 - tcdf(Math.abs(t), d2));
+    $("sn-t").innerHTML = TB(String.raw`\begin{aligned} t &= \frac{\text{Signal}}{\text{Rauschen}} = \frac{\bar x_{\text{ohne}} - \bar x_{\text{B+G}}}{SE_{\text{Differenz}}} \\ &= \frac{${tz(fmt(P.ms[a], 0))} - ${tz(fmt(P.ms[b], 0))}}{${tz(fmt(se, 2))}} = ${tz(fmt(t, 2))} \end{aligned}`, `t = ${fmt(diff, 0)} / ${fmt(se, 2)} = ${fmt(t, 2)}`);
+    $("sn-tn").innerHTML = `Signal ist die Differenz der beiden Gruppenmittel, Rauschen der Standardfehler dieser Differenz. Er stammt aus derselben Streuung innerhalb der Gruppen: √(MQ innerhalb × (1/4 + 1/4)) = √(${fmt(mqi, 0)} × 0,5) = ${fmt(se, 2)}. p = ${fmt(pt, 4)}.`;
+    $("sn-t").closest("figure").classList.remove("off");
+    $("cl-sn").innerHTML = `<b>Zwei Wege, ein Ergebnis.</b> t² = ${fmt(t, 2)}² = ${fmt(t * t, 2)} = F, und beide p-Werte sind gleich. Der t-Test misst das Signal als Abstand zweier Mittelwerte, die Varianzanalyse als Streuung der Gruppenmittel um das Gesamtmittel. Bei zwei Gruppen ist das dieselbe Information. Schalten Sie jetzt auf drei Gruppen um.`;
+  } else {
+    $("sn-t").innerHTML = `<span class="big">Welche Differenz?</span><span>${fmt(P.ms[0], 0)} − ${fmt(P.ms[1], 0)} = ${fmt(P.ms[0] - P.ms[1], 0)}</span><span>${fmt(P.ms[1], 0)} − ${fmt(P.ms[2], 0)} = ${fmt(P.ms[1] - P.ms[2], 0)}</span><span>${fmt(P.ms[0], 0)} − ${fmt(P.ms[2], 0)} = ${fmt(P.ms[0] - P.ms[2], 0)}</span>`;
+    $("sn-tn").innerHTML = `Mit drei Gruppen gibt es drei Differenzen. Der t-Test kann jeweils nur eine prüfen; drei t-Tests nacheinander erhöhen die Gefahr eines Fehlalarms (siehe <a href="../gruppen-vergleichen/#acc-1">Welche Gruppen unterscheiden sich?</a>).`;
+    $("sn-t").closest("figure").classList.add("off");
+    $("cl-sn").innerHTML = `<b>Hier hört der t-Test auf, die Varianzanalyse nicht.</b> Das Signal ist jetzt nicht mehr eine Differenz, sondern die Streuung aller drei Gruppenmittel um das Gesamtmittel: QS zwischen. Das Rauschen bleibt dasselbe Prinzip: die Streuung innerhalb der Gruppen. Mit F = ${fmt(F, 2)} prüft ein einziger Test, ob sich irgendwo Gruppen unterscheiden. Mehr dazu in <a href="../signal-rauschen/">Signal und Rauschen: der F-Test</a>.`;
+  }
+}
+$("g1").addEventListener("click", e => { const b = pick(e, $("g1")); if (!b) return; g1 = +b.dataset.g; draw1(); });
 $("v1").addEventListener("click", e => { const b = pick(e, $("v1")); if (!b) return; v1 = +b.dataset.v; draw1(); });
 const choose = k => { sel = k; $("p2").value = k; draw1(); draw2(); };
 $("t1").addEventListener("click", e => { const tr = e.target.closest("tr[data-k]"); if (tr) choose(+tr.dataset.k); });
