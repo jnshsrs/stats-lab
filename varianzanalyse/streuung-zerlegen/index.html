@@ -6,9 +6,9 @@
 <title>Streuung sichtbar machen: Quadrate zerlegen · Stats Lab</title>
 <meta name="description" content="Was heißt Streuung um einen Mittelwert? Zwölf Werte in drei Gruppen, jede Abweichung als Quadrat: QS gesamt = QS zwischen + QS innerhalb, eine Person zerlegt, Regler für Abstand und Streuung.">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/css/base.css?v=202612161323">
+<link rel="stylesheet" href="../../assets/css/base.css?v=202612231306">
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="../varianzanalyse.css?v=202612161323">
+<link rel="stylesheet" href="../varianzanalyse.css?v=202612231306">
 </head>
 <body>
 <header class="site-header">
@@ -37,12 +37,19 @@
   <details class="acc" id="acc-1" open>
     <summary><span class="acc-no">1</span><span class="acc-title">Drei Arten zu streuen<span class="acc-teaser">Um das Gesamtmittel, um das eigene Gruppenmittel, und die Gruppenmittel selbst.</span></span></summary>
     <div class="acc-body">
-      <p class="text">Zwei Mittelwerte spielen eine Rolle. Das <b>Gruppenmittel</b> ist der Durchschnitt einer Gruppe, hier 44, 36 und 28 Punkte. Das <b>Gesamtmittel</b> ist der Durchschnitt aller zwölf Personen, hier 36 Punkte. „Streuen um einen Mittelwert“ heißt: Wie weit liegen die Werte von diesem Mittelwert weg? Jede Abweichung wird quadriert, also als Quadrat mit dieser Seitenlänge gezeichnet. Wählen Sie, welche Abweichungen Sie sehen wollen.</p>
+      <p class="text">Zwei Mittelwerte spielen eine Rolle. Das <b>Gruppenmittel</b> ist der Durchschnitt einer Gruppe, hier 44, 36 und 28 Punkte. Das <b>Gesamtmittel</b> ist der Durchschnitt aller zwölf Personen, hier 36 Punkte. „Streuen um einen Mittelwert“ heißt: Wie weit liegen die Werte von diesem Mittelwert weg? Jede Abweichung wird quadriert, also als Quadrat mit dieser Seitenlänge gezeichnet. Wählen Sie, welche Abweichungen Sie sehen wollen. Tipp: Beginnen Sie mit <b>zwei Gruppen</b>, wie beim t-Test, und schalten Sie danach auf drei.</p>
+      <div class="seg" role="group" aria-label="Wie viele Gruppen" id="g1" style="margin-bottom:10px"><button type="button" data-g="2" aria-pressed="false">Zwei Gruppen, wie beim t-Test</button><button type="button" data-g="3" aria-pressed="true">Drei Gruppen</button></div>
       <div class="seg wide three3" role="group" aria-label="Welche Abweichungen" id="v1"><button type="button" data-v="0" aria-pressed="true"><b>1</b>jeder Wert um das Gesamtmittel</button><button type="button" data-v="1" aria-pressed="false"><b>2</b>Gruppenmittel um das Gesamtmittel</button><button type="button" data-v="2" aria-pressed="false"><b>3</b>jeder Wert um sein Gruppenmittel</button></div>
       <svg class="chart" id="c1" viewBox="0 0 900 470" role="img" aria-label="Zwölf Werte mit Abweichungsquadraten"></svg>
       <div class="legend" id="leg1"></div>
       <div class="meter" id="m1"></div>
       <p class="callout" id="cl1"></p>
+      <h3 class="sub">Signal geteilt durch Rauschen</h3>
+      <div class="two-charts sn">
+        <figure><figcaption>t-Test: Differenz durch Standardfehler</figcaption><div class="formula" id="sn-t"></div><p class="note" id="sn-tn"></p></figure>
+        <figure><figcaption>Varianzzerlegung: MQ zwischen durch MQ innerhalb</figcaption><div class="formula" id="sn-f"></div><p class="note" id="sn-fn"></p></figure>
+      </div>
+      <p class="callout" id="cl-sn"></p>
       <p class="text"><b>Der Rechenweg.</b> Dieselben Flächen als Zahlen. Klicken Sie eine Zeile an, um die Person in der Grafik und in Abschnitt 2 hervorzuheben.</p>
       <div class="tab-wrap"><table class="anova qs" id="t1"></table></div>
     </div>
@@ -91,11 +98,11 @@
 </footer>
 <script src="../../assets/vendor/katex/katex.min.js"></script>
 <script src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
-<script src="../../assets/js/tex.js?v=202612161323"></script>
-<script src="../../assets/js/reg.js?v=202612161323"></script>
-<script src="../../gemischte-modelle/gm-common.js?v=202612161323"></script>
-<script src="../va-common.js?v=202612161323"></script>
-<script src="streuung-zerlegen.js?v=202612161323"></script>
-<script src="../../assets/js/path.js?v=202612161323"></script>
+<script src="../../assets/js/tex.js?v=202612231306"></script>
+<script src="../../assets/js/reg.js?v=202612231306"></script>
+<script src="../../gemischte-modelle/gm-common.js?v=202612231306"></script>
+<script src="../va-common.js?v=202612231306"></script>
+<script src="streuung-zerlegen.js?v=202612231306"></script>
+<script src="../../assets/js/path.js?v=202612231306"></script>
 </body>
 </html>
