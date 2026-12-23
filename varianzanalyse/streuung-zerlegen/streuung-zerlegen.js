@@ -19,9 +19,9 @@ function parts(G, groups = [0, 1, 2]) {
   return { gm, ms, rows, groups, qt: S("t"), qz: S("a"), qi: S("b") };
 }
 const VIEW = [
-  { key: "t", lab: "Abweichung vom Gesamtmittel", col: "var(--muted)", op: 0.2, name: "QS gesamt" },
-  { key: "a", lab: "Gruppenmittel minus Gesamtmittel", col: "var(--therapie)", op: 0.28, name: "QS zwischen" },
-  { key: "b", lab: "Abweichung vom Gruppenmittel", col: "var(--kontrolle)", op: 0.4, name: "QS innerhalb" }
+  { key: "t", lab: "Abweichung vom Gesamtmittel", col: "var(--muted)", op: 0.2, name: "QS gesamt", st: "Gesamtstreuung" },
+  { key: "a", lab: "Gruppenmittel minus Gesamtmittel", col: "var(--therapie)", op: 0.28, name: "QS zwischen", st: "Streuung zwischen den Gruppen" },
+  { key: "b", lab: "Abweichung vom Gruppenmittel", col: "var(--kontrolle)", op: 0.4, name: "QS innerhalb", st: "Streuung innerhalb der Gruppen" }
 ];
 let sel = 0;
 
@@ -33,7 +33,7 @@ function plot(el, P, v, y0, y1) {
   for (let y = Math.ceil(y0 / 10) * 10; y <= y1; y += 10) s += `<line x1="${L}" x2="${W - R}" y1="${sy(y)}" y2="${sy(y)}" stroke="var(--grid)"/><text x="${L - 8}" y="${sy(y) + 4}" text-anchor="end">${y}</text>`;
   s += `<text x="16" y="${(T + H - B) / 2}" transform="rotate(-90 16 ${(T + H - B) / 2})" text-anchor="middle">Belastung (ZBI)</text>`;
   const V = VIEW[v], qv = [P.qt, P.qz, P.qi][v];
-  const TT = ["Summe aller Quadrate: Abstand jedes Werts zum Gesamtmittel", "Summe aller Quadrate: Abstand des Gruppenmittels zum Gesamtmittel, für jede Person", "Summe aller Quadrate: Abstand jedes Werts zum eigenen Gruppenmittel"][v];
+  const TT = V.st + ": " + ["Abstand jedes Werts zum Gesamtmittel", "Abstand des Gruppenmittels zum Gesamtmittel, für jede Person", "Abstand jedes Werts zum eigenen Gruppenmittel"][v];
   s += `<rect x="${L}" y="6" width="14" height="14" rx="2" fill="${V.col}" fill-opacity="${Math.min(1, V.op * 2.2)}" stroke="${V.col}"/><text x="${L + 22}" y="18"><tspan class="strong" style="font-size:15px">${V.name} = ${fmt(qv, 0)}</tspan><tspan dx="12" style="fill:var(--muted)">${TT}</tspan></text>`;
   // Quadrate
   P.rows.forEach(r => {
@@ -74,9 +74,9 @@ function draw1() {
   $("m1").innerHTML = meter(P, v1);
   const dist = P.groups.map(j => { const d = P.ms[j] - P.gm; return Math.abs(d) < 0.01 ? `${nm(j)} liegt genau auf dem Gesamtmittel: 0` : `${nm(j)} liegt ${fmt(Math.abs(d), 0)} Punkte ${d > 0 ? "darüber" : "darunter"}: 4 Personen × ${fmt(Math.abs(d), 0)}² = ${fmt(4 * d * d, 0)}`; }).join(". ");
   $("cl1").innerHTML = [
-    `Jeder der ${N} Werte liegt ein Stück vom Gesamtmittel ${fmt(P.gm, 0)} entfernt. Als Quadrat gezeichnet, ergeben alle ${N} Flächen zusammen die <b>Quadratsumme gesamt: QS gesamt = ${fmt(P.qt, 0)}</b>. Große Quadrate gehören zu Personen, die weit vom Durchschnitt aller liegen. Diese Gesamtstreuung wird jetzt in zwei Teile zerlegt.`,
-    `Jetzt zählt nur, wo die <b>Gruppe</b> liegt: Jede Person bekommt das Quadrat des Abstands ihres Gruppenmittels zum Gesamtmittel. ${dist}. Zusammen <b>QS zwischen = ${fmt(P.qz, 0)}</b>. Jede Person zählt mit, weil das Gruppenmittel für alle vier gilt. Das ist der Teil der Streuung, den die Versorgungsform erklärt: das <b>Signal</b>.`,
-    `Jetzt zählt nur, wie weit jede Person von ihrem <b>eigenen Gruppenmittel</b> entfernt liegt. Die Quadrate sind viel kleiner: <b>QS innerhalb = ${fmt(P.qi, 0)}</b>. Das ist die Streuung, die die Gruppe nicht erklärt, etwa weil Angehörige unterschiedlich belastbar sind: das <b>Rauschen</b>. Und nun das Entscheidende: ${fmt(P.qz, 0)} + ${fmt(P.qi, 0)} = ${fmt(P.qt, 0)}. Die Gesamtfläche zerfällt genau in die beiden Teile.`
+    `Jeder der ${N} Werte liegt ein Stück vom Gesamtmittel ${fmt(P.gm, 0)} entfernt. Als Quadrat gezeichnet, ergeben alle ${N} Flächen zusammen die <b>Gesamtstreuung: QS gesamt = ${fmt(P.qt, 0)}</b>. Große Quadrate gehören zu Personen, die weit vom Durchschnitt aller liegen. Diese Gesamtstreuung wird jetzt in zwei Teile zerlegt.`,
+    `Jetzt zählt nur, wo die <b>Gruppe</b> liegt: Jede Person bekommt das Quadrat des Abstands ihres Gruppenmittels zum Gesamtmittel. ${dist}. Zusammen ergibt das die <b>Streuung zwischen den Gruppen: QS zwischen = ${fmt(P.qz, 0)}</b>. Jede Person zählt mit, weil das Gruppenmittel für alle vier gilt. Das ist der Teil der Streuung, den die Versorgungsform erklärt: das <b>Signal</b>.`,
+    `Jetzt zählt nur, wie weit jede Person von ihrem <b>eigenen Gruppenmittel</b> entfernt liegt. Die Quadrate sind viel kleiner. Zusammen ergeben sie die <b>Streuung innerhalb der Gruppen: QS innerhalb = ${fmt(P.qi, 0)}</b>. Das ist die Streuung, die die Gruppe nicht erklärt, etwa weil Angehörige unterschiedlich belastbar sind: das <b>Rauschen</b>. Und nun das Entscheidende: ${fmt(P.qz, 0)} + ${fmt(P.qi, 0)} = ${fmt(P.qt, 0)}. Die Gesamtfläche zerfällt genau in die beiden Teile.`
   ][v1];
   drawSN(P);
   const hl = c => (c === "t" && v1 === 0) || (c === "a" && v1 === 1) || (c === "b" && v1 === 2) ? ' class="hl"' : "";
